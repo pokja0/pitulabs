@@ -1,0 +1,144 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-display, "Poppins", sans-serif);
+      color: var(--color-ink, #063459);
+    }
+    .s6-stage { position: absolute; inset: 0; z-index: 1; }
+    .s6-title-wrap {
+      position: absolute;
+      left: 192px;
+      top: 300px;
+      width: 696px;
+      z-index: 3;
+      text-align: center;
+    }
+    .s6-title {
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #063459;
+    }
+    .s6-callout-wrap {
+      position: absolute;
+      left: 300px;
+      top: 905px;
+      width: 480px;
+      z-index: 3;
+      text-align: center;
+    }
+    .s6-callout {
+      display: inline-block;
+      background: #FD9E07;
+      border: 3.5px solid #063459;
+      color: #063459;
+      border-radius: 16px;
+      padding: 12px 26px;
+      font-size: 32px;
+      font-weight: 800;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene06-reveal" data-width="1080" data-height="1920">
+    <div id="s6-stage-clip" class="clip s6-stage" data-start="0" data-duration="5.0" data-track-index="0">
+      <svg id="s6-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <g id="s6-bg"></g>
+        <g id="s6-legs"></g>
+
+        <!-- Equation Board centered at x=540 (192..888), anchored to floor y=1580 via easel legs -->
+        <rect x="192" y="425" width="696" height="398" rx="26" fill="#EEF3F7" stroke="#063459" stroke-width="5" />
+
+        <text id="s6-num-kids" x="378" y="600" text-anchor="middle" font-family="Poppins, sans-serif" font-size="132" font-weight="900" fill="#C92A15">19</text>
+        <text x="378" y="654" text-anchor="middle" font-family="Poppins, sans-serif" font-size="32" font-weight="800" fill="#4B5A68">ANAK</text>
+
+        <text x="540" y="582" text-anchor="middle" font-family="Poppins, sans-serif" font-size="52" font-weight="800" fill="#063459">vs</text>
+
+        <text x="702" y="600" text-anchor="middle" font-family="Poppins, sans-serif" font-size="132" font-weight="900" fill="#063459">20</text>
+        <text x="702" y="654" text-anchor="middle" font-family="Poppins, sans-serif" font-size="32" font-weight="800" fill="#4B5A68">ORANG TUA</text>
+
+        <!-- Amber Patch "+0,1" Pill centered at x=540 -->
+        <g id="s6-patch-pill" opacity="0">
+          <rect x="275" y="698" width="530" height="90" rx="18" fill="#FFF4E0" stroke="#063459" stroke-width="4" />
+          <g id="s6-amber-mini" transform="translate(332, 778)"></g>
+          <text x="568" y="756" text-anchor="middle" font-family="Poppins, sans-serif" font-size="38" font-weight="800" fill="#063459">+0,1 = 21 Anak (2,1)</text>
+        </g>
+
+        <!-- Giant 2.32x KAR1 & KAR2 standing on floor y=1580 -->
+        <g id="s6-budi" transform="translate(360, 1580)"></g>
+        <g id="s6-skeptis" transform="translate(720, 1580)"></g>
+      </svg>
+    </div>
+
+    <div id="s6-title-clip" class="clip s6-title-wrap" data-start="0" data-duration="5.0" data-track-index="1">
+      <h1 id="s6-title" class="s6-title" data-var-text="s6-headline">Misteri 2,1 Terjawab!</h1>
+    </div>
+
+    <div id="s6-callout-clip" class="clip s6-callout-wrap" data-start="2.75" data-duration="2.25" data-track-index="2">
+      <p id="s6-callout" class="s6-callout">+0,1 penambal hilang</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DUR = 5.0;
+      const Rig = window.StickmanRig;
+      document.getElementById("s6-bg").innerHTML = Rig.drawRoomBackdrop(document.getElementById("s6-svg"));
+      document.getElementById("s6-legs").innerHTML = Rig.drawStandLegs(265, 815, 823, 1580);
+
+      const numKids = document.getElementById("s6-num-kids");
+      const amberMini = document.getElementById("s6-amber-mini");
+      const budi = document.getElementById("s6-budi");
+      const skeptis = document.getElementById("s6-skeptis");
+
+      function renderAt(t) {
+        const patched = t >= 3.25;
+        numKids.textContent = patched ? "21" : "19";
+        numKids.setAttribute("fill", patched ? "#1D4ED8" : "#C92A15");
+
+        Rig.updateMiniFigure(amberMini, t, {
+          seedBase: 601,
+          stroke: "#C92A15",
+          fillHead: "#FD9E07",
+          scale: 0.82,
+        });
+
+        Rig.updateStickman(budi, t, {
+          seedBase: 101,
+          role: "budi",
+          mood: patched ? "confident" : "determined",
+          facing: 1,
+          leftShoulderDeg: patched ? 120 : 30,
+          rightShoulderDeg: patched ? 115 : 88,
+          rightElbowDeg: -22,
+          scale: 2.32,
+          strokeWidth: 3.6,
+        });
+
+        Rig.updateStickman(skeptis, t, {
+          seedBase: 202,
+          role: "skeptis",
+          mood: patched ? "amazed" : "worried",
+          facing: -1,
+          leftShoulderDeg: patched ? 140 : 25,
+          leftElbowDeg: patched ? 80 : 15,
+          rightShoulderDeg: 35,
+          scale: 2.32,
+          strokeWidth: 3.6,
+        });
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const driver = { t: 0 };
+      tl.fromTo(driver, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => renderAt(driver.t) }, 0);
+      tl.fromTo("#s6-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, 0);
+      tl.fromTo("#s6-patch-pill", { opacity: 0, x: -75, scale: 0.85, transformOrigin: "50% 50%" }, { opacity: 1, x: 0, scale: 1, duration: 0.35, ease: "back.out(1.5)" }, 2.9);
+      tl.fromTo("#s6-callout", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power4.out" }, 2.8);
+
+      renderAt(0);
+      window.__timelines["scene06-reveal"] = tl;
+    })();
+  </script>
+</template>

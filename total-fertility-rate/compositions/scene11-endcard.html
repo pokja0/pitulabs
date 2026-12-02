@@ -1,0 +1,170 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-display, "Poppins", sans-serif);
+      color: var(--color-ink, #063459);
+    }
+    .s11-stage { position: absolute; inset: 0; z-index: 1; }
+    .s11-logo-card {
+      position: absolute;
+      left: 430px;
+      top: 294px;
+      width: 220px;
+      height: 220px;
+      border-radius: 30px;
+      background: #ffffff;
+      border: 5px solid #063459;
+      box-shadow: 0 9px 0 #063459;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      z-index: 3;
+    }
+    .s11-logo-card img {
+      width: 194px;
+      height: 194px;
+      object-fit: contain;
+    }
+    .s11-title-wrap {
+      position: absolute;
+      left: 192px;
+      top: 534px;
+      width: 696px;
+      z-index: 3;
+      text-align: center;
+    }
+    .s11-title {
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: #063459;
+    }
+    .s11-cta-wrap {
+      position: absolute;
+      left: 192px;
+      top: 686px;
+      width: 696px;
+      z-index: 3;
+      text-align: center;
+    }
+    .s11-cta-pill {
+      display: inline-block;
+      background: #FD9E07;
+      color: #063459;
+      border: 4.5px solid #063459;
+      box-shadow: 0 7px 0 #063459;
+      border-radius: 999px;
+      padding: 12px 34px;
+      font-size: 35px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+    .s11-source-wrap {
+      position: absolute;
+      left: 300px;
+      top: 794px;
+      width: 480px;
+      z-index: 3;
+      text-align: center;
+    }
+    .s11-source {
+      font-size: 32px;
+      font-weight: 700;
+      color: #4B5A68;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene11-endcard" data-width="1080" data-height="1920">
+    <div id="s11-stage-clip" class="clip s11-stage" data-start="0" data-duration="5.85" data-track-index="0">
+      <svg id="s11-svg" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0;">
+        <g id="s11-bg"></g>
+
+        <!-- Studio desk prop centered between Budi & Tetangga on floor y=1580 -->
+        <g id="s11-desk" data-layout-ignore="true">
+          <rect x="448" y="1398" width="184" height="22" rx="8" fill="#063459" />
+          <rect x="462" y="1420" width="14" height="160" fill="#063459" />
+          <rect x="604" y="1420" width="14" height="160" fill="#063459" />
+          <rect x="462" y="1478" width="156" height="10" fill="#CBD5E1" />
+          <!-- Mini data display stand atop studio desk -->
+          <rect x="488" y="1312" width="104" height="78" rx="12" fill="#FFF4E0" stroke="#063459" stroke-width="4" />
+          <rect x="528" y="1390" width="24" height="8" fill="#063459" />
+          <polyline points="502,1372 522,1356 544,1362 574,1330" fill="none" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="574" cy="1330" r="6" fill="#FD9E07" stroke="#063459" stroke-width="2.5" />
+        </g>
+
+        <!-- Giant 2.35x characters standing symmetrically on floor y=1580 -->
+        <g id="s11-budi" transform="translate(355, 1580)"></g>
+        <g id="s11-skeptis" transform="translate(725, 1580)"></g>
+      </svg>
+
+      <div id="s11-logo-box" class="s11-logo-card">
+        <img src="assets/logo-pitulabs.svg" alt="Pitu Labs" />
+      </div>
+
+      <div class="s11-source-wrap">
+        <p id="s11-source" class="s11-source">Sumber: BPS &amp; BKKBN</p>
+      </div>
+    </div>
+
+    <div id="s11-title-clip" class="clip s11-title-wrap" data-start="0" data-duration="5.85" data-track-index="1">
+      <h1 id="s11-title" class="s11-title" data-var-text="s11-tagline">Berhenti Kira-kira,<br/>Mulai dari Data.</h1>
+    </div>
+
+    <div id="s11-cta-clip" class="clip s11-cta-wrap" data-start="3.0" data-duration="2.85" data-track-index="2">
+      <div id="s11-cta-pill" class="s11-cta-pill">Follow Pitu Labs · @pitulabs</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DUR = 5.85;
+      const Rig = window.StickmanRig;
+      document.getElementById("s11-bg").innerHTML = Rig.drawRoomBackdrop(document.getElementById("s11-svg"));
+
+      const budi = document.getElementById("s11-budi");
+      const skeptis = document.getElementById("s11-skeptis");
+
+      function renderAt(t) {
+        const pointingUp = t >= 3.2;
+        Rig.updateStickman(budi, t, {
+          seedBase: 101,
+          role: "budi",
+          mood: "happy",
+          facing: 1,
+          leftShoulderDeg: 28,
+          rightShoulderDeg: pointingUp ? 138 : 65,
+          rightElbowDeg: -15,
+          prop: pointingUp ? "none" : "clipboard",
+          scale: 2.35,
+          strokeWidth: 3.6,
+        });
+
+        Rig.updateStickman(skeptis, t, {
+          seedBase: 202,
+          role: "skeptis",
+          mood: "happy",
+          facing: -1,
+          leftShoulderDeg: pointingUp ? 138 : 40,
+          rightShoulderDeg: 28,
+          scale: 2.35,
+          strokeWidth: 3.6,
+        });
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const driver = { t: 0 };
+      tl.fromTo(driver, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => renderAt(driver.t) }, 0);
+      tl.fromTo("#s11-logo-box", { opacity: 0.7, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(1.4)" }, 0);
+      tl.fromTo("#s11-title", { opacity: 0.6, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power4.out" }, 0);
+      tl.fromTo("#s11-cta-pill", { opacity: 0, scale: 0.72 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.5)" }, 3.15);
+      tl.fromTo("#s11-source", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0.45);
+
+      renderAt(0);
+      window.__timelines["scene11-endcard"] = tl;
+    })();
+  </script>
+</template>

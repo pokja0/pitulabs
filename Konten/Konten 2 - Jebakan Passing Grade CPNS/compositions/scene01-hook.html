@@ -1,0 +1,197 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: var(--font-display, "Poppins", sans-serif); color: #063459; }
+    .s1-stage { position: absolute; inset: 0; z-index: 1; }
+    .s1-title-wrap {
+      position: absolute;
+      left: 124px;
+      top: 378px;
+      width: 756px;
+      z-index: 3;
+      text-align: left;
+    }
+    .s1-title {
+      font-size: 74px;
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      color: #063459;
+    }
+    .s1-hl-wrap { position: relative; display: inline-block; padding: 0 10px; }
+    .s1-hl-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 8px;
+      height: 28px;
+      background: #FD9E07;
+      border-radius: 5px;
+      z-index: -1;
+    }
+    .s1-sub {
+      margin-top: 14px;
+      font-size: 36px;
+      font-weight: 600;
+      color: #4B5A68;
+    }
+    .s1-card-wrap {
+      position: absolute;
+      left: 124px;
+      top: 626px;
+      width: 390px;
+      z-index: 2;
+    }
+    .s1-card {
+      background: #FFFFFF;
+      border: 4px solid #063459;
+      border-radius: 20px;
+      padding: 26px 32px;
+      text-align: center;
+    }
+    .s1-card-lbl {
+      font-size: 32px;
+      font-weight: 700;
+      color: #4B5A68;
+      letter-spacing: 0.04em;
+    }
+    .s1-card-val {
+      font-size: 108px;
+      font-weight: 900;
+      line-height: 1.02;
+      font-variant-numeric: tabular-nums;
+      color: #063459;
+      margin-top: 6px;
+    }
+    .s1-lock-wrap {
+      position: absolute;
+      left: 516px;
+      top: 936px;
+      width: 260px;
+      z-index: 4;
+      text-align: center;
+    }
+    .s1-lock-pill {
+      display: inline-block;
+      background: #C92A15;
+      color: #FFFFFF;
+      border-radius: 9999px;
+      padding: 14px 32px;
+      font-size: 34px;
+      font-weight: 800;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene01-hook" data-width="1080" data-height="1920">
+    <div id="s1-stage-clip" class="clip s1-stage" data-start="0" data-duration="4.3" data-track-index="0">
+      <svg id="s1-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <g id="s1-floor"></g>
+        <g id="s1-door"></g>
+        <g id="s1-hero"></g>
+      </svg>
+    </div>
+
+    <div id="s1-title-clip" class="clip s1-title-wrap" data-start="0" data-duration="4.3" data-track-index="1">
+      <h1 id="s1-title" class="s1-title">
+        LULUS PG<br />
+        <span class="s1-hl-wrap">
+          <span id="s1-hl-bar" class="s1-hl-bar"></span>
+          &#8800; LOLOS CPNS
+        </span>
+      </h1>
+      <p id="s1-sub" class="s1-sub">Passing grade saja tidak cukup</p>
+    </div>
+
+    <div id="s1-card-clip" class="clip s1-card-wrap" data-start="0.2" data-duration="4.1" data-track-index="2">
+      <div id="s1-card" class="s1-card">
+        <div class="s1-card-lbl">PASSING GRADE</div>
+        <div class="s1-card-val">311</div>
+      </div>
+    </div>
+
+    <div id="s1-lock-clip" class="clip s1-lock-wrap" data-start="2.6" data-duration="1.7" data-track-index="3">
+      <div id="s1-lock-pill" class="s1-lock-pill">TERKUNCI</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DUR = 4.3;
+      const P = window.PituExplainer;
+      const svg = document.getElementById("s1-svg");
+      P.drawFloorLine(document.getElementById("s1-floor"), 1510, 96, 940);
+      const door = P.drawDoor(document.getElementById("s1-door"), {
+        x: 725,
+        floorY: 1510,
+        width: 245,
+        height: 450,
+        openRatio: 0,
+        locked: true,
+      });
+
+      const hero = document.getElementById("s1-hero");
+      function renderAt(t) {
+        let x = 235;
+        let walkPhase = null;
+        let mood = "normal";
+        let rightArm = [18, 22];
+        let leftArm = [-14, 10];
+        let leanDeg = 0;
+        let headTiltDeg = 0;
+        let lookX = 3;
+
+        if (t < 2.45) {
+          const p = Math.max(0, (t - 0.3) / 2.15);
+          const easeP = 1 - Math.pow(1 - p, 2);
+          x = 235 + easeP * 265;
+          walkPhase = t > 0.3 ? (t - 0.3) * 6.5 : null;
+          rightArm = [35, 30];
+        } else if (t < 3.15) {
+          x = 500;
+          mood = "shocked";
+          leanDeg = 6;
+          rightArm = [82, 16];
+          leftArm = [42, 22];
+        } else {
+          x = 486;
+          mood = "confused";
+          headTiltDeg = -7;
+          lookX = 2;
+          rightArm = [54, 48];
+          leftArm = [-22, 18];
+        }
+
+        hero.setAttribute("transform", `translate(${x.toFixed(1)}, 1510)`);
+        P.updateCharacter(hero, {
+          role: "hero",
+          scale: 1.72,
+          facing: 1,
+          mood,
+          walkPhase,
+          leanDeg,
+          headTiltDeg,
+          lookX,
+          leftArm,
+          rightArm,
+          scarfWave: t < 2.45 ? Math.sin(t * 7) * 4 : 0,
+        });
+
+        // Subtle door rattle on impact around t=2.6..3.0
+        let doorDx = 0;
+        if (t >= 2.6 && t <= 3.0) {
+          doorDx = Math.sin((t - 2.6) * 42) * 5 * (1 - (t - 2.6) / 0.4);
+        }
+        door.setAttribute("transform", `translate(${(725 + doorDx).toFixed(1)}, 1510)`);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const driver = { t: 0 };
+      tl.fromTo(driver, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => renderAt(driver.t) }, 0);
+      tl.fromTo("#s1-hl-bar", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.32, ease: "power3.out" }, 0.2);
+      tl.fromTo("#s1-card", { x: -46, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, ease: "power4.out" }, 0.25);
+      tl.fromTo("#s1-lock-pill", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(1.4)" }, 2.65);
+
+      renderAt(0);
+      window.__timelines["scene01-hook"] = tl;
+    })();
+  </script>
+</template>

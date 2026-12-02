@@ -1,0 +1,199 @@
+/* B1 · Notebook — komponen kertas, selotip, coretan */
+
+.nb-page {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 55%;
+}
+
+.nb-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.nb-kicker::before {
+  content: '';
+  width: 54px;
+  height: 3px;
+  background: var(--blue);
+  flex: 0 0 auto;
+}
+.nb-kicker.red { color: var(--red); }
+.nb-kicker.red::before { background: var(--red); }
+
+.nb-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.nb-note {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 46px;
+  line-height: 1.05;
+  color: var(--slate);
+}
+
+.nb-scrap {
+  position: absolute;
+  background: #FFFFFF;
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 3px 4px 0 rgba(15, 23, 42, 0.09);
+}
+
+.nb-tape {
+  position: absolute;
+  width: 104px;
+  height: 28px;
+  background: rgba(44, 153, 214, 0.2);
+  border: 2px dashed rgba(44, 153, 214, 0.55);
+  border-radius: 2px;
+  transform: rotate(-4deg);
+  transform-origin: 50% 50%;
+}
+
+.nb-ghost {
+  position: absolute;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  line-height: 0.78;
+  color: rgba(44, 153, 214, 0.16);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.nb-stamp {
+  display: inline-block;
+  padding: 8px 20px;
+  border: 3.5px solid var(--red);
+  border-radius: 8px;
+  color: var(--red);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 34px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.9);
+  transform: rotate(-6deg);
+}
+
+.nb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #FFFFFF;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 26px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.nb-ul {
+  box-shadow: inset 0 -16px 0 var(--amber-soft);
+}
+
+.nb-ul.red { box-shadow: inset 0 -16px 0 var(--red-soft); }
+.nb-ul.green { box-shadow: inset 0 -16px 0 var(--green-soft); }
+
+.nb-ink {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.nb-ink path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nb-num {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  line-height: 0.82;
+  color: var(--blue);
+  letter-spacing: -0.01em;
+}
+
+.nb-small {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 26px;
+  color: var(--slate);
+  letter-spacing: 0.02em;
+}
+
+.nb-tag {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 4px;
+  background: var(--amber-soft);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: 0.04em;
+}
+
+.nb-line {
+  position: absolute;
+  height: 2.5px;
+  background: var(--ink);
+  transform-origin: 0 50%;
+}
+
+/* White-field broadcast treatment. */
+.nb-tape { display: none; }
+.nb-scrap { box-shadow: none; border-radius: 16px; }
+.nb-kicker { font-family: 'JetBrains Mono', monospace; letter-spacing: .075em; color: var(--ink); }
+.nb-kicker::before { background: var(--amber); }
+.nb-title { font-weight: 400; }
+
+/* Comparative values and their labels share one readable vertical column. */
+.nb-ledger {
+  position: absolute;
+  left: 124px;
+  top: 637px;
+  width: 650px;
+  display: grid;
+  gap: 16px;
+}
+
+.nb-ledger-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  min-height: 144px;
+  padding: 18px 22px;
+  background: #fff;
+  border: 2px solid #dbe3e6;
+  border-radius: 16px;
+}
+
+.nb-ledger-row img { width: 54px; height: 54px; object-fit: contain; }
+.nb-ledger-name { color: var(--ink); font: 600 28px/1.1 'JetBrains Mono', monospace; }
+.nb-ledger-value { text-align: right; white-space: nowrap; color: var(--ink); font: 700 52px/1 var(--font-sans); }
+.nb-ledger-unit { display: block; margin-top: 8px; color: var(--slate); font: 600 28px/1.1 var(--font-sans); }
+.nb-ledger-row.key-value { background: var(--amber-soft); border-color: var(--amber); }

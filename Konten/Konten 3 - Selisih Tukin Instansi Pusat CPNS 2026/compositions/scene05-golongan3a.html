@@ -1,0 +1,73 @@
+<template>
+  <style>
+    @import url('assets/b1-theme.css');
+    @import url('assets/b1-notebook.css');
+    #root { position: absolute; inset: 0; }
+
+    .hdr { position: absolute; left: 120px; top: 356px; width: 850px; }
+    .hdr .nb-title { margin-top: 14px; font-size: 58px; }
+
+    .assume { left: 120px; top: 760px; width: 392px; padding: 26px 24px; transform: rotate(-1.8deg); }
+    .fact { left: 536px; top: 902px; width: 408px; padding: 26px 24px; transform: rotate(1.6deg); }
+    .mini-lbl { font: 800 28px var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--slate); }
+    .mini-txt { font: 700 30px var(--font-sans); line-height: 1.26; color: var(--ink); margin-top: 8px; }
+    .fact .mini-txt { color: var(--ink); }
+    .fact .hl { color: var(--green); }
+
+    .neq { position: absolute; left: 470px; top: 700px; font-family: var(--font-hand); font-weight: 700; font-size: 190px; color: var(--blue); transform: rotate(-6deg); }
+  </style>
+
+  <div id="root" class="b1-scene" data-composition-id="scene05-golongan3a" data-width="1080" data-height="1920">
+    <div id="page-05" class="nb-page">
+      <div class="hdr">
+        <div id="kicker-05" class="nb-kicker red">Asumsi umum pelamar</div>
+        <h1 id="headline-05" class="nb-title">“Sesama golongan III/a<br />gajinya pasti mirip.”</h1>
+      </div>
+
+      <div id="assume-05" class="nb-scrap assume">
+        <div class="nb-tape" style="left:150px; top:-15px"></div>
+        <div class="mini-lbl">Anggapan</div>
+        <div class="mini-txt">“Sama III/a, paling selisih tipis.”</div>
+      </div>
+
+      <div id="fact-05" class="nb-scrap fact">
+        <div class="nb-tape" style="left:156px; top:-15px; transform:rotate(3deg)"></div>
+        <div class="mini-lbl">Fakta</div>
+        <div class="mini-txt">Golongan cuma mengunci <span class="hl">gaji pokok</span>, bukan total.</div>
+      </div>
+
+      <div id="neq-05" class="neq">≠</div>
+
+      <svg id="ink-05" class="nb-ink" viewBox="0 0 1080 1920"></svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="scene05-golongan3a"]');
+      const page = root.querySelector('#page-05');
+      const kicker = root.querySelector('#kicker-05');
+      const headline = root.querySelector('#headline-05');
+      const assume = root.querySelector('#assume-05');
+      const fact = root.querySelector('#fact-05');
+      const neq = root.querySelector('#neq-05');
+      const ink = root.querySelector('#ink-05');
+
+      const cr = NB.cross(146, 792, 348, 116, 21);
+      ink.innerHTML =
+        '<path class="c1" d="' + cr.a + '" stroke="#EB2E33" stroke-width="6"/>' +
+        '<path class="c1" d="' + cr.b + '" stroke="#EB2E33" stroke-width="6"/>';
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(page, { x: 44, rotate: 0.5, opacity: 1 }, { x: 0, rotate: 0, opacity: 1, duration: 0.38, ease: 'power3.out' }, 0);
+      NB.pop(tl, assume, 0.55, 0.34);
+      NB.drawIn(tl, Array.from(ink.querySelectorAll('.c1')), 3.1, 0.42);
+      NB.pop(tl, fact, 4.35, 0.36);
+      NB.pop(tl, neq, 4.9, 0.3);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene05-golongan3a'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,70 @@
+<template>
+  <style>
+    @import url('assets/b1-theme.css');
+    @import url('assets/b1-notebook.css');
+    #root { position: absolute; inset: 0; }
+
+    .hdr { position: absolute; left: 120px; top: 356px; width: 840px; }
+    .hdr .nb-title { margin-top: 14px; font-size: 58px; }
+
+    .sixteen { position: absolute; left: 136px; top: 690px; }
+    .sixteen .nb-num { font-size: 260px; }
+    .sixteen .cap { font: 800 28px var(--font-sans); color: var(--slate); letter-spacing: .05em; margin-top: -8px; }
+    .sixteen .eq { font-family: var(--font-hand); font-weight: 700; font-size: 92px; color: var(--red); transform: rotate(-4deg); margin-top: 12px; }
+
+    .chips { position: absolute; left: 520px; top: 676px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+    .chips .nb-chip { font-size: 28px; }
+    .more { position: absolute; left: 526px; top: 1084px; font: 700 30px var(--font-sans); color: var(--slate); }
+    .sixteen .eq { font: 700 57px/1.04 "Noto Sans", sans-serif; white-space: nowrap; transform: none; }
+  </style>
+
+  <div id="root" class="b1-scene" data-composition-id="scene14-grafik-tengah" data-width="1080" data-height="1920">
+    <div id="page-14" class="nb-page">
+      <div class="hdr">
+        <div id="kicker-14" class="nb-kicker">Cluster tengah</div>
+        <h1 id="headline-14" class="nb-title">16 instansi,<br /><span class="nb-ul">satu angka</span></h1>
+      </div>
+
+      <div class="sixteen">
+        <div class="cap">INSTANSI KEMBAR</div>
+        <div class="nb-num">16</div>
+        <div class="eq">= Rp4,6 jt</div>
+      </div>
+
+      <div id="chips-14" class="chips">
+        <span class="nb-chip">Kejaksaan</span>
+        <span class="nb-chip">Kemenkes</span>
+        <span class="nb-chip">Kemenhut</span>
+        <span class="nb-chip">BGN</span>
+        <span class="nb-chip">BPS</span>
+        <span class="nb-chip">Kemenkum</span>
+      </div>
+      <div class="more">+ 10 instansi lain</div>
+
+      <svg id="ink-14" class="nb-ink" viewBox="0 0 1080 1920"></svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="scene14-grafik-tengah"]');
+      const page = root.querySelector('#page-14');
+      const chips = root.querySelectorAll('.chips .nb-chip');
+      const more = root.querySelector('.more');
+      const ink = root.querySelector('#ink-14');
+
+      ink.innerHTML =
+        '<path class="l1" d="' + NB.loop(296, 902, 156, 118, 101) + '" stroke="#2C99D6" stroke-width="4.5"/>';
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(page, { x: 44, rotate: 0.5, opacity: 1 }, { x: 0, rotate: 0, opacity: 1, duration: 0.38, ease: 'power3.out' }, 0);
+      NB.drawIn(tl, Array.from(ink.querySelectorAll('.l1')), 0.9, 0.6);
+      tl.fromTo(chips, { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.26, stagger: 0.15, ease: 'power2.out' }, 2.2)
+        .fromTo(more, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.4);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene14-grafik-tengah'] = tl;
+    })();
+  </script>
+</template>

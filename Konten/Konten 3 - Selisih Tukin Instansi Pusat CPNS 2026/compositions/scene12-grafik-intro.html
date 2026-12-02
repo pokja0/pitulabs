@@ -1,0 +1,65 @@
+<template>
+  <style>
+    @import url('assets/b1-theme.css');
+    @import url('assets/b1-notebook.css');
+    #root { position: absolute; inset: 0; }
+
+    .hdr { position: absolute; left: 120px; top: 356px; width: 840px; }
+    .hdr .nb-title { margin-top: 14px; font-size: 60px; }
+
+    .plot { position: absolute; left: 120px; top: 640px; width: 840px; height: 540px; }
+    .ghostbar { position: absolute; bottom: 0; width: 96px; border: 3px dashed #94A3B8; border-radius: 4px 4px 0 0; background: rgba(224,242,254,.5); }
+    .g1 { left: 110px; height: 130px; }
+    .g2 { left: 300px; height: 176px; }
+    .g3 { left: 490px; height: 250px; }
+    .g4 { left: 680px; height: 96px; }
+    .scale { top: 1200px; }
+
+    .scale { position: absolute; left: 120px; top: 1212px; width: 640px; display: flex; justify-content: space-between; font: 800 28px var(--font-sans); color: var(--slate); }
+    .tag24 { position: absolute; left: 596px; top: 690px; transform: rotate(4deg); }
+    .plot { height: 498px; }
+    .scale { top: 1160px; }
+  </style>
+
+  <div id="root" class="b1-scene" data-composition-id="scene12-grafik-intro" data-width="1080" data-height="1920">
+    <div id="page-12" class="nb-page">
+      <div class="hdr">
+        <div id="kicker-12" class="nb-kicker">Grafik Tukin Kelas 8</div>
+        <h1 id="headline-12" class="nb-title">24 instansi,<br /><span class="nb-ul">satu skala</span></h1>
+      </div>
+
+      <div id="plot-12" class="plot">
+        <i class="ghostbar g1"></i><i class="ghostbar g2"></i><i class="ghostbar g3"></i><i class="ghostbar g4"></i>
+      </div>
+      <div class="scale"><span>Rp0</span><span>Rp4 jt</span><span>Rp8 jt</span></div>
+      <div class="tag24"><span class="nb-tag">24 instansi pusat</span></div>
+
+      <svg id="ink-12" class="nb-ink" viewBox="0 0 1080 1920"></svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="scene12-grafik-intro"]');
+      const page = root.querySelector('#page-12');
+      const plot = root.querySelector('#plot-12');
+      const bars = root.querySelectorAll('.ghostbar');
+      const ink = root.querySelector('#ink-12');
+
+      ink.innerHTML =
+        '<path class="ax" d="M 120 1226 L 120 648" stroke="#0F172A" stroke-width="3.5"/>' +
+        '<path class="ax" d="M 120 1226 L 976 1226" stroke="#0F172A" stroke-width="3.5"/>' +
+        '<path class="ax" d="M 120 872 L 976 872" stroke="#94A3B8" stroke-width="2.5"/>' +
+        '<path class="ax" d="M 120 1048 L 976 1048" stroke="#94A3B8" stroke-width="2.5"/>';
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(page, { x: 44, rotate: 0.5, opacity: 1 }, { x: 0, rotate: 0, opacity: 1, duration: 0.38, ease: 'power3.out' }, 0);
+      NB.drawIn(tl, Array.from(ink.querySelectorAll('.ax')), 0.3, 0.7);
+      tl.fromTo(bars, { opacity: 0, scaleY: 0.2 }, { opacity: 1, scaleY: 1, duration: 0.4, stagger: 0.18, ease: 'power2.out', transformOrigin: 'bottom' }, 1.1);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene12-grafik-intro'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,81 @@
+<template>
+  <style>
+    @import url('assets/b1-theme.css');
+    @import url('assets/b1-notebook.css');
+    #root { position: absolute; inset: 0; }
+
+    .hdr { position: absolute; left: 120px; top: 356px; width: 840px; }
+    .hdr .nb-title { margin-top: 14px; font-size: 56px; }
+
+    .bars { position: absolute; left: 130px; top: 700px; width: 520px; height: 470px; }
+    .bar { position: absolute; bottom: 0; width: 104px; border: 3px solid var(--ink); border-radius: 5px 5px 0 0; background: var(--blue-soft); transform-origin: 50% 100%; }
+    .b1 { left: 40px; height: 252px; }
+    .b2 { left: 190px; height: 300px; background: #7CC4E8; }
+    .b3 { left: 340px; height: 356px; background: #2C99D6; }
+    .bl { position: absolute; font-family: var(--font-hand); font-weight: 700; font-size: 46px; color: var(--ink); }
+    .l1 { left: 30px; bottom: 262px; }
+    .l2 { left: 180px; bottom: 310px; }
+    .l3 { left: 330px; bottom: 366px; }
+
+    .note { position: absolute; right: 96px; top: 700px; width: 286px; padding: 18px 20px; transform: rotate(2deg); }
+    .note .t { font: 800 28px var(--font-sans); color: var(--red); line-height: 1.25; }
+    .note .s { font: 700 28px var(--font-sans); color: var(--ink); margin-top: 8px; line-height: 1.3; }
+
+    .foot { position: absolute; left: 130px; top: 1182px; width: 470px; display: flex; justify-content: space-between; font: 800 28px var(--font-sans); color: var(--slate); }
+  </style>
+
+  <div id="root" class="b1-scene" data-composition-id="scene15-grafik-puncak" data-width="1080" data-height="1920">
+    <div id="page-15" class="nb-page">
+      <div class="hdr">
+        <div id="kicker-15" class="nb-kicker">Tier puncak</div>
+        <h1 id="headline-15" class="nb-title">BIN, BPKP, BPK,<br />lalu <span class="nb-ul red">Kemenkeu</span></h1>
+      </div>
+
+      <div class="bars">
+        <i class="bl l1">6,35</i><i class="bl l2">6,35</i><i class="bl l3">7,52</i>
+        <i class="bar b1" id="b1-15"></i><i class="bar b2" id="b2-15"></i><i class="bar b3" id="b3-15"></i>
+      </div>
+
+      <div id="note-15" class="nb-scrap note">
+        <div class="nb-tape" style="left:90px; top:-14px"></div>
+        <div class="t">SKEMA KHUSUS</div>
+        <div class="s">Kemenkeu 27 peringkat · DJP s.d. Rp117,38 jt</div>
+      </div>
+
+      <div class="foot"><span>BIN</span><span>BPKP</span><span>BPK</span></div>
+
+      <svg id="ink-15" class="nb-ink" viewBox="0 0 1080 1920"></svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="scene15-grafik-puncak"]');
+      const page = root.querySelector('#page-15');
+      const b1 = root.querySelector('#b1-15');
+      const b2 = root.querySelector('#b2-15');
+      const b3 = root.querySelector('#b3-15');
+      const note = root.querySelector('#note-15');
+      const ink = root.querySelector('#ink-15');
+
+      const ar15 = NB.arrow(560, 790, 676, 760, -0.8, 111);
+      ink.innerHTML =
+        '<path class="ax" d="M 130 1182 L 700 1182" stroke="#0F172A" stroke-width="3.5"/>' +
+        '<path class="l1" d="' + ar15.body + '" stroke="#EB2E33" stroke-width="3.5"/>' +
+        '<path class="l1" d="' + ar15.head + '" stroke="#EB2E33" stroke-width="3.5"/>';
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(page, { x: 44, rotate: 0.5, opacity: 1 }, { x: 0, rotate: 0, opacity: 1, duration: 0.38, ease: 'power3.out' }, 0);
+      NB.drawIn(tl, Array.from(ink.querySelectorAll('.ax')), 0.2, 0.5);
+      tl.fromTo(b1, { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: 'power2.out' }, 0.5)
+        .fromTo(b2, { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: 'power2.out' }, 1.9)
+        .fromTo(b3, { scaleY: 0 }, { scaleY: 1, duration: 0.55, ease: 'power2.out' }, 3.7);
+      NB.drawIn(tl, Array.from(ink.querySelectorAll('.l1')), 5.4, 0.45);
+      NB.pop(tl, note, 5.8, 0.34);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene15-grafik-puncak'] = tl;
+    })();
+  </script>
+</template>

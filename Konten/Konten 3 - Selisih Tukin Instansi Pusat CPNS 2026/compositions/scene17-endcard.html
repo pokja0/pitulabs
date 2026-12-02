@@ -1,0 +1,83 @@
+<template>
+  <style>
+    @import url('assets/b1-theme.css');
+    @import url('assets/b1-notebook.css');
+    #root { position: absolute; inset: 0; }
+
+    .hdr { position: absolute; left: 120px; top: 356px; width: 840px; }
+    .hdr .nb-title { margin-top: 14px; font-size: 56px; }
+
+    .pack { position: absolute; left: 124px; top: 628px; width: 650px; padding: 20px 24px; }
+    .rowck { display: flex; align-items: center; gap: 14px; padding: 8px 0; }
+    .rowck + .rowck { border-top: 2px dashed #CBD5E1; }
+    .ck { width: 34px; height: 34px; border: 3px solid var(--green); border-radius: 6px; position: relative; flex: 0 0 auto; }
+    .ck::after { content: ''; position: absolute; left: 8px; top: 2px; width: 10px; height: 18px; border-right: 4px solid var(--green); border-bottom: 4px solid var(--green); transform: rotate(38deg); }
+    .rowck span { font: 800 28px var(--font-sans); color: var(--ink); }
+
+    .brand { position: absolute; left: 124px; top: 856px; width: 650px; padding: 16px 18px; display: flex; align-items: center; gap: 16px; }
+    .brand img { width: 76px; height: 76px; object-fit: contain; }
+    .brand .tg { font-family: var(--font-hand); font-weight: 700; font-size: 30px; line-height: 1.02; color: var(--ink); }
+
+    .cta { position: absolute; left: 448px; top: 1145px; display: inline-flex; align-items: center; gap: 12px; padding: 18px 26px; background: var(--amber); border: 2.5px solid var(--ink); border-radius: 999px; }
+    .cta span { font: 800 30px var(--font-sans); color: var(--ink); }
+    .cta b { font: 800 30px var(--font-sans); color: var(--ink); }
+  </style>
+
+  <div id="root" class="b1-scene" data-composition-id="scene17-endcard" data-width="1080" data-height="1920">
+    <div id="page-17" class="nb-page">
+      <div class="hdr">
+        <div id="kicker-17" class="nb-kicker">Paket analisis CPNS 2026</div>
+        <h1 id="headline-17" class="nb-title">Formasi &amp; Tukin,<br /><span class="nb-ul">satu paket</span></h1>
+      </div>
+
+      <div id="pack-17" class="nb-scrap pack">
+        <div class="rowck"><i class="ck"></i><span>Paket Analisis Formasi CPNS 2026</span></div>
+        <div class="rowck"><i class="ck"></i><span>Lengkap Data Tukin &amp; Rasio BKN</span></div>
+      </div>
+
+      <div id="brand-17" class="nb-scrap brand">
+        <img src="assets/logo-pitulabs.svg" alt="Pitu Labs" />
+        <div class="tg">Berhenti kira-kira,<br />mulai dari data.</div>
+      </div>
+
+      <div id="cta-17" class="cta"><span>Cek Bio</span><b>@pitulabs</b></div>
+
+      <svg class="b1-svg-stage" viewBox="0 0 1080 1920" aria-hidden="true">
+        <path d="M124 1460H773" stroke="#d8e2e8" stroke-width="4"/>
+        <g transform="translate(265 1051) scale(1.54)">
+          <path d="M0 22Q-6 67-3 115M-3 115Q-20 169-37 262M-3 115Q23 181 29 262M-4 38Q-23 68-27 108"
+            fill="none" stroke="#17252e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path id="cta-gesture" d="M-3 38Q37 87 53 81L91 68" fill="none" stroke="#17252e" stroke-width="8" stroke-linecap="round"/>
+          <path d="M-8 32 12 96" stroke="#fd9e07" stroke-width="5" stroke-linecap="round"/>
+          <rect x="7" y="88" width="16" height="19" rx="4" fill="#fd9e07" stroke="#17252e" stroke-width="2.5"/>
+          <circle id="cta-look" cx="1" cy="0" r="27" fill="#17252e"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="scene17-endcard"]');
+      const pack = root.querySelector('#pack-17');
+      const brand = root.querySelector('#brand-17');
+      const cta = root.querySelector('#cta-17');
+      const gesture = root.querySelector('#cta-gesture');
+      const look = root.querySelector('#cta-look');
+
+      const tl = gsap.timeline({ paused: true });
+      NB.pop(tl, pack, 0.4, 0.34);
+      NB.pop(tl, brand, 2.6, 0.34);
+      NB.pop(tl, cta, 5.25, 0.48);
+      tl.fromTo(gesture, { rotation: 43, svgOrigin: '-3 38' }, {
+        rotation: 1, duration: 0.93, ease: 'sine.inOut',
+      }, 4.42)
+        .to(look, { x: 5, duration: 0.76, ease: 'sine.inOut' }, 4.51)
+        .to(gesture, { rotation: 18, duration: 1.08, ease: 'sine.inOut' }, 9.87);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene17-endcard'] = tl;
+    })();
+  </script>
+</template>

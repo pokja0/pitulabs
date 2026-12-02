@@ -1,0 +1,327 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 21
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 7,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "div.ladder > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene03-loket.html",
+        "bbox": {
+          "x": 148,
+          "y": 1094,
+          "width": 408,
+          "height": 179
+        },
+        "time": 26.083,
+        "rect": {
+          "left": 148,
+          "top": 1094,
+          "right": 556,
+          "bottom": 1273,
+          "width": 408,
+          "height": 179
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "tiga instansi pusat,satu jabatan yang sama.",
+        "message": "<div> \"tiga instansi pusat,satu jabatan yang sama.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 26.083,
+        "lastSeen": 26.083,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26.083
+        ]
+      },
+      {
+        "selector": "#row-06 > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene06-gaji-pokok.html",
+        "bbox": {
+          "x": 138,
+          "y": 1256,
+          "width": 133.88,
+          "height": 38
+        },
+        "time": 46,
+        "rect": {
+          "left": 138,
+          "top": 1256,
+          "right": 271.88,
+          "bottom": 1294,
+          "width": 133.88,
+          "height": 38
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Kemenag",
+        "message": "<span> \"Kemenag\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 46,
+        "lastSeen": 46,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          46
+        ]
+      },
+      {
+        "selector": "#row-06 > span:nth-of-type(3) > b:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene06-gaji-pokok.html",
+        "bbox": {
+          "x": 281.88,
+          "y": 1256,
+          "width": 147.76,
+          "height": 38
+        },
+        "time": 46,
+        "rect": {
+          "left": 281.88,
+          "top": 1256,
+          "right": 429.64,
+          "bottom": 1294,
+          "width": 147.76,
+          "height": 38
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "= Rp2,79 jt",
+        "message": "<b> \"= Rp2,79 jt\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 46,
+        "lastSeen": 46,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          46
+        ]
+      },
+      {
+        "selector": "#delta-08",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene08-kelas8.html",
+        "bbox": {
+          "x": 482,
+          "y": 1106,
+          "width": 383.73,
+          "height": 61
+        },
+        "time": 61.5,
+        "rect": {
+          "left": 482,
+          "top": 1106,
+          "right": 865.73,
+          "bottom": 1167,
+          "width": 383.73,
+          "height": 61
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "+Rp1,28 jt / bulan",
+        "message": "<div> \"+Rp1,28 jt / bulan\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 61.5,
+        "lastSeen": 61.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          61.5
+        ]
+      },
+      {
+        "selector": "#st2-09 > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene09-bpk-total.html",
+        "bbox": {
+          "x": 435.59,
+          "y": 835,
+          "width": 356.41,
+          "height": 87
+        },
+        "time": 70,
+        "rect": {
+          "left": 435.59,
+          "top": 835,
+          "right": 792,
+          "bottom": 922,
+          "width": 356.41,
+          "height": 87
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Rp7,52 jt",
+        "message": "<span> \"Rp7,52 jt\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 70,
+        "lastSeen": 70,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          70
+        ]
+      },
+      {
+        "selector": "#st3-09 > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene09-bpk-total.html",
+        "bbox": {
+          "x": 752.39,
+          "y": 949,
+          "width": 39.61,
+          "height": 87
+        },
+        "time": 70,
+        "rect": {
+          "left": 752.39,
+          "top": 949,
+          "right": 792,
+          "bottom": 1036,
+          "width": 39.61,
+          "height": 87
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "?",
+        "message": "<span> \"?\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 70,
+        "lastSeen": 70,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          70
+        ]
+      },
+      {
+        "selector": "#r2-16 > div:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene16-saingan.html",
+        "bbox": {
+          "x": 568,
+          "y": 932,
+          "width": 240.89,
+          "height": 38
+        },
+        "time": 131.5,
+        "rect": {
+          "left": 568,
+          "top": 932,
+          "right": 808.89,
+          "bottom": 970,
+          "width": 240.89,
+          "height": 38
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "jauh lebih lapang",
+        "message": "<div> \"jauh lebih lapang\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 131.5,
+        "lastSeen": 131.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          131.5
+        ]
+      }
+    ],
+    "duration": 156.5,
+    "samples": [
+      26.083,
+      46,
+      61.5,
+      70,
+      78.25,
+      85.174,
+      95.639,
+      113.028,
+      131.5
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 7,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      26.083,
+      61.5,
+      78.25,
+      95.639,
+      131.5
+    ],
+    "checked": 58,
+    "passed": 58
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "step": 0,
+    "samples": 0
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

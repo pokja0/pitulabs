@@ -1,0 +1,121 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: var(--font-display, "Poppins", sans-serif); color: #063459; }
+    .s12-stage { position: absolute; inset: 0; z-index: 1; }
+    .s12-title-wrap { position: absolute; left: 124px; top: 378px; width: 756px; z-index: 3; }
+    .s12-title { font-size: 70px; font-weight: 800; line-height: 1.14; letter-spacing: -0.02em; color: #063459; }
+    .s12-hl-wrap { position: relative; display: inline-block; padding: 0 10px; }
+    .s12-hl-bar { position: absolute; left: 0; right: 0; bottom: 7px; height: 28px; background: #FD9E07; border-radius: 5px; z-index: -1; }
+    .s12-sign-row {
+      position: absolute;
+      left: 124px;
+      top: 608px;
+      width: 756px;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .s12-pill-bad {
+      flex: 1;
+      background: #EEF3F7;
+      border: 4px solid #94A3B8;
+      border-radius: 20px;
+      padding: 26px 20px;
+      text-align: center;
+      font-size: 36px;
+      font-weight: 800;
+      color: #4B5A68;
+    }
+    .s12-pill-good {
+      flex: 1;
+      background: #DCFCE7;
+      border: 4px solid #15803D;
+      border-radius: 20px;
+      padding: 26px 20px;
+      text-align: center;
+      font-size: 36px;
+      font-weight: 800;
+      color: #15803D;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene12-pilihan" data-width="1080" data-height="1920">
+    <div id="s12-stage-clip" class="clip s12-stage" data-start="0" data-duration="4.6" data-track-index="0">
+      <svg id="s12-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <g id="s12-floor"></g>
+        <g id="s12-door-r"></g>
+        <g id="s12-c1"></g>
+        <g id="s12-c2"></g>
+        <g id="s12-c3"></g>
+        <g id="s12-hero"></g>
+      </svg>
+    </div>
+
+    <div id="s12-title-clip" class="clip s12-title-wrap" data-start="0" data-duration="4.6" data-track-index="1">
+      <h1 class="s12-title">
+        BUKAN SKORMU.<br />
+        <span class="s12-hl-wrap"><span id="s12-hl-bar" class="s12-hl-bar"></span>PILIHANNYA.</span>
+      </h1>
+    </div>
+
+    <div id="s12-sign-clip" class="clip s12-sign-row" data-start="0.3" data-duration="4.3" data-track-index="2">
+      <div class="s12-pill-bad">&#10005; JALUR PADAT</div>
+      <div class="s12-pill-good">&#10003; JALUR TEPAT</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DUR = 4.6;
+      const P = window.PituExplainer;
+      P.drawFloorLine(document.getElementById("s12-floor"), 1510, 96, 940);
+      P.drawDoor(document.getElementById("s12-door-r"), {
+        x: 760,
+        floorY: 1510,
+        width: 240,
+        height: 435,
+        openRatio: 0.9,
+        accentColor: "#15803D",
+        innerColor: "#DCFCE7",
+      });
+
+      const hero = document.getElementById("s12-hero");
+      const c1 = document.getElementById("s12-c1");
+      const c2 = document.getElementById("s12-c2");
+      const c3 = document.getElementById("s12-c3");
+
+      function renderAt(t) {
+        [185, 255, 325].forEach((cx, i) => {
+          [c1, c2, c3][i].setAttribute("transform", `translate(${cx}, 1510)`);
+          P.updateCharacter([c1, c2, c3][i], { role: "crowd", scale: 1.56, facing: -1, mood: "stressed" });
+        });
+
+        // Hero faces left first, turns 180° at t=1.4s, then walks confidently right toward open door
+        const facing = t < 1.4 ? -1 : 1;
+        const walkP = Math.min(1, Math.max(0, (t - 1.6) / 2.4));
+        const x = 460 + walkP * 235;
+        hero.setAttribute("transform", `translate(${x.toFixed(1)}, 1510)`);
+        P.updateCharacter(hero, {
+          role: "hero",
+          scale: 1.72,
+          facing,
+          mood: t < 1.4 ? "normal" : "happy",
+          walkPhase: t > 1.6 && t < 4.0 ? (t - 1.6) * 6.2 : null,
+          leftArm: [-14, 12],
+          rightArm: [24, 20],
+          scarfWave: t > 1.6 && t < 4.0 ? Math.sin(t * 7) * 4 : 0,
+        });
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const driver = { t: 0 };
+      tl.fromTo(driver, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => renderAt(driver.t) }, 0);
+      tl.fromTo("#s12-hl-bar", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.34, ease: "power3.out" }, 0.25);
+      tl.fromTo("#s12-sign-clip", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.35);
+
+      renderAt(0);
+      window.__timelines["scene12-pilihan"] = tl;
+    })();
+  </script>
+</template>

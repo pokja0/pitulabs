@@ -1,0 +1,152 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-display, "Poppins", sans-serif);
+      color: var(--color-ink, #063459);
+    }
+    .s3-stage { position: absolute; inset: 0; z-index: 1; }
+    .s3-title-wrap {
+      position: absolute;
+      left: 192px;
+      top: 300px;
+      width: 696px;
+      z-index: 3;
+      text-align: center;
+    }
+    .s3-title {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #063459;
+    }
+    .s3-quote-wrap {
+      position: absolute;
+      left: 295px;
+      top: 905px;
+      width: 490px;
+      z-index: 3;
+      text-align: center;
+    }
+    .s3-quote {
+      display: inline-block;
+      background: #DBEAFE;
+      border: 4px solid #063459;
+      border-radius: 18px;
+      padding: 12px 26px;
+      font-family: var(--font-quote, "Playfair Display", serif);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 34px;
+      color: #063459;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene03-ejekan" data-width="1080" data-height="1920">
+    <div id="s3-stage-clip" class="clip s3-stage" data-start="0" data-duration="4.95" data-track-index="0">
+      <svg id="s3-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <g id="s3-bg"></g>
+        <g id="s3-legs"></g>
+
+        <!-- Giant Calculator Easel centered at x=540 (span 220..860) -->
+        <g id="s3-calc" opacity="0">
+          <rect x="220" y="438" width="640" height="295" rx="24" fill="#EEF3F7" stroke="#063459" stroke-width="5.5" />
+          <rect x="260" y="476" width="560" height="106" rx="14" fill="#063459" />
+          <text x="790" y="552" text-anchor="end" font-family="Poppins, sans-serif" font-size="68" font-weight="800" fill="#FD9E07">1 + 1 = 2</text>
+          <text x="540" y="662" text-anchor="middle" font-family="Poppins, sans-serif" font-size="42" font-weight="800" fill="#1D4ED8">YA IMPAS LAH!</text>
+        </g>
+
+        <g id="s3-doodle01" opacity="0">
+          <rect x="610" y="688" width="235" height="135" rx="18" fill="#FEE2E2" stroke="#C92A15" stroke-width="4" stroke-dasharray="9 6" />
+          <g id="s3-mini01" transform="translate(675, 800)"></g>
+          <text x="765" y="768" text-anchor="middle" font-family="Poppins, sans-serif" font-size="44" font-weight="900" fill="#C92A15">0,1?</text>
+        </g>
+
+        <!-- Giant 2.35x KAR1 Budi & KAR2 Tetangga centered symmetrically on floor y=1580 -->
+        <g id="s3-budi" transform="translate(360, 1580)"></g>
+        <g id="s3-skeptis" transform="translate(720, 1580)"></g>
+      </svg>
+    </div>
+
+    <div id="s3-title-clip" class="clip s3-title-wrap" data-start="0" data-duration="4.95" data-track-index="1">
+      <h1 id="s3-title" class="s3-title" data-var-text="s3-headline">Tetangga Langsung Tertawa</h1>
+    </div>
+
+    <div id="s3-quote-clip" class="clip s3-quote-wrap" data-start="2.0" data-duration="2.95" data-track-index="2">
+      <p id="s3-quote" class="s3-quote">"Mana ada bayi 0,1?!"</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DUR = 4.95;
+      const Rig = window.StickmanRig;
+      document.getElementById("s3-bg").innerHTML = Rig.drawRoomBackdrop(document.getElementById("s3-svg"));
+      document.getElementById("s3-legs").innerHTML = Rig.drawStandLegs(280, 800, 730, 1580);
+
+      const budi = document.getElementById("s3-budi");
+      const skeptis = document.getElementById("s3-skeptis");
+      const mini01 = document.getElementById("s3-mini01");
+
+      function renderAt(t) {
+        const entryP = Rig.easeOutCubic(t / 0.5);
+        const sxPos = Rig.lerp(820, 720, entryP);
+        const sBounce = t < 2.2 ? Math.abs(Math.sin(t * 14)) * -12 : 0;
+        const sMood = t < 2.3 ? "laughing" : "smug";
+
+        skeptis.setAttribute("transform", `translate(${sxPos.toFixed(1)}, ${(1580 + sBounce).toFixed(1)})`);
+
+        Rig.updateStickman(budi, t, {
+          seedBase: 101,
+          role: "budi",
+          mood: "serious",
+          facing: 1,
+          leftShoulderDeg: -14,
+          leftElbowDeg: 88,
+          rightShoulderDeg: -14,
+          rightElbowDeg: -88,
+          leanDeg: -5,
+          prop: "none",
+          scale: 2.32,
+          strokeWidth: 3.6,
+        });
+
+        Rig.updateStickman(skeptis, t, {
+          seedBase: 202,
+          role: "skeptis",
+          mood: sMood,
+          facing: -1,
+          leftShoulderDeg: t < 2.3 ? 40 : 108,
+          leftElbowDeg: 45,
+          rightShoulderDeg: t < 2.3 ? 115 : 35,
+          rightElbowDeg: -45,
+          leanDeg: t < 2.3 ? 11 : -5,
+          squashY: t < 2.3 ? 0.96 : 1,
+          scale: 2.35,
+          strokeWidth: 3.6,
+        });
+
+        Rig.updateMiniFigure(mini01, t, {
+          seedBase: 303,
+          stroke: "#C92A15",
+          fillHead: "#FEE2E2",
+          dashed: true,
+          scale: 0.98,
+        });
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const driver = { t: 0 };
+      tl.fromTo(driver, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => renderAt(driver.t) }, 0);
+      tl.fromTo("#s3-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0);
+      tl.fromTo("#s3-calc", { opacity: 0, y: -25 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.4)" }, 1.65);
+      tl.fromTo("#s3-doodle01", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(1.6)" }, 2.95);
+      tl.fromTo("#s3-quote", { opacity: 0, scale: 0.85, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(1.5)" }, 2.05);
+
+      renderAt(0);
+      window.__timelines["scene03-ejekan"] = tl;
+    })();
+  </script>
+</template>

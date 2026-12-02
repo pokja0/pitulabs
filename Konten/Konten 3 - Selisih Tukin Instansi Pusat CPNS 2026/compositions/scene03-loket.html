@@ -1,0 +1,56 @@
+<template>
+  <style>
+    @import url('assets/b1-theme.css');
+    @import url('assets/b1-notebook.css');
+    #root { position: absolute; inset: 0; }
+    .income-header { position: absolute; left: 124px; top: 376px; width: 756px; }
+    .income-header h1 { margin-top: 14px; font-size: 58px; }
+    .income-note { position: absolute; left: 124px; top: 1136px; max-width: 650px; font: 600 34px/1.2 var(--font-sans); }
+  </style>
+
+  <div id="root" class="b1-scene" data-composition-id="scene03-loket" data-width="1080" data-height="1920">
+    <div class="income-header">
+      <div class="nb-kicker">Pranata Komputer Ahli Pertama</div>
+      <h1 class="nb-title">Penghasilan di SSCASN<br />jomplang jauh.</h1>
+    </div>
+
+    <div class="nb-ledger">
+      <div id="income-polri" class="nb-ledger-row">
+        <img src="assets/logos/logo-polri.png" alt="" />
+        <span class="nb-ledger-name">POLRI</span>
+        <div class="nb-ledger-value">5,5–7,5<span class="nb-ledger-unit">juta / bulan</span></div>
+      </div>
+      <div id="income-kemenkum" class="nb-ledger-row">
+        <img src="assets/logos/logo-kemenkum.svg" alt="" />
+        <span class="nb-ledger-name">KEMENKUM</span>
+        <div class="nb-ledger-value">7,38–9,17<span class="nb-ledger-unit">juta / bulan</span></div>
+      </div>
+      <div id="income-bpk" class="nb-ledger-row key-value">
+        <img src="assets/logos/logo-bpk.svg" alt="" />
+        <span class="nb-ledger-name">BPK RI</span>
+        <div class="nb-ledger-value">17–18<span class="nb-ledger-unit">juta / bulan</span></div>
+      </div>
+    </div>
+    <p class="income-note">Tiga instansi pusat, satu jabatan.</p>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="scene03-loket"]');
+      const timeline = gsap.timeline({ paused: true });
+      const reveals = [
+        ['#income-polri', 0.45],
+        ['#income-kemenkum', 5.26],
+        ['#income-bpk', 10.04],
+        ['.income-note', 11.30],
+      ];
+      for (const [selector, time] of reveals) {
+        timeline.from(root.querySelector(selector), {
+          x: -24, opacity: 0, duration: 0.50, ease: 'power2.out',
+        }, time);
+      }
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene03-loket'] = timeline;
+    })();
+  </script>
+</template>

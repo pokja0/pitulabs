@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Creator: CorelDRAW 2019 (64-Bit) -->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="210mm" height="210mm" version="1.1" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
+viewBox="0 0 2100 2100"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+ <defs>
+  <style type="text/css">
+   <![CDATA[
+    .fil2 {fill:url(#id0)}
+    .fil6 {fill:url(#id1)}
+    .fil0 {fill:url(#id2)}
+    .fil1 {fill:url(#id3)}
+    .fil9 {fill:url(#id4)}
+    .fil3 {fill:url(#id5)}
+    .fil8 {fill:url(#id6)}
+    .fil7 {fill:url(#id7)}
+    .fil4 {fill:url(#id8)}
+    .fil5 {fill:url(#id9)}
+   ]]>
+  </style>
+  <linearGradient id="id0" gradientUnits="userSpaceOnUse" x1="1572.673" y1="1572.305" x2="1778.488" y2="1778.119">
+   <stop offset="0" style="stop-opacity:1; stop-color:#BD921F"/>
+   <stop offset="1" style="stop-opacity:1; stop-color:#EBC659"/>
+  </linearGradient>
+  <linearGradient id="id1" gradientUnits="userSpaceOnUse" x1="225.928" y1="843.237" x2="781.006" y2="1057.403">
+   <stop offset="0" style="stop-opacity:1; stop-color:#84C1E4"/>
+   <stop offset="0.317647" style="stop-opacity:1; stop-color:#50B2EB"/>
+   <stop offset="0.490196" style="stop-opacity:1; stop-color:#53B4F5"/>
+   <stop offset="1" style="stop-opacity:1; stop-color:#1CA2F3"/>
+  </linearGradient>
+  <linearGradient id="id2" gradientUnits="userSpaceOnUse" xlink:href="#id0" x1="531.942" y1="531.574" x2="326.128" y2="325.759">
+  </linearGradient>
+  <linearGradient id="id3" gradientUnits="userSpaceOnUse" x1="534.472" y1="1568.34" x2="328.657" y2="1774.154">
+   <stop offset="0" style="stop-opacity:1; stop-color:#C29825"/>
+   <stop offset="1" style="stop-opacity:1; stop-color:#E9C456"/>
+  </linearGradient>
+  <linearGradient id="id4" gradientUnits="userSpaceOnUse" x1="1901.585" y1="879.882" x2="1288.629" y2="1422.329">
+   <stop offset="0" style="stop-opacity:1; stop-color:#FDE481"/>
+   <stop offset="0.317647" style="stop-opacity:1; stop-color:#E7C765"/>
+   <stop offset="0.490196" style="stop-opacity:1; stop-color:#FEEC89"/>
+   <stop offset="1" style="stop-opacity:1; stop-color:#D0AA48"/>
+  </linearGradient>
+  <linearGradient id="id5" gradientUnits="userSpaceOnUse" x1="1786.511" y1="316.3" x2="1580.696" y2="522.115">
+   <stop offset="0" style="stop-opacity:1; stop-color:#E7C154"/>
+   <stop offset="1" style="stop-opacity:1; stop-color:#BA901A"/>
+  </linearGradient>
+  <linearGradient id="id6" gradientUnits="userSpaceOnUse" x1="1810.804" y1="779.22" x2="732.293" y2="1766.729">
+   <stop offset="0" style="stop-opacity:1; stop-color:#F9D767"/>
+   <stop offset="0.152941" style="stop-opacity:1; stop-color:#E4BD5E"/>
+   <stop offset="0.290196" style="stop-opacity:1; stop-color:#DBB641"/>
+   <stop offset="0.560784" style="stop-opacity:1; stop-color:#F9E878"/>
+   <stop offset="1" style="stop-opacity:1; stop-color:#CFA254"/>
+  </linearGradient>
+  <linearGradient id="id7" gradientUnits="userSpaceOnUse" x1="627.142" y1="600.804" x2="1114.881" y2="424.763">
+   <stop offset="0" style="stop-opacity:1; stop-color:#1382C6"/>
+   <stop offset="0.4" style="stop-opacity:1; stop-color:#4AA5E2"/>
+   <stop offset="1" style="stop-opacity:1; stop-color:#81C9FF"/>
+  </linearGradient>
+  <linearGradient id="id8" gradientUnits="userSpaceOnUse" x1="1415.613" y1="1400.592" x2="1039.512" y2="1776.693">
+   <stop offset="0" style="stop-opacity:1; stop-color:#D6A94D"/>
+   <stop offset="0.4" style="stop-opacity:1; stop-color:#EAC760"/>
+   <stop offset="1" style="stop-opacity:1; stop-color:#FFE574"/>
+  </linearGradient>
+  <linearGradient id="id9" gradientUnits="userSpaceOnUse" x1="532.412" y1="533.837" x2="1121.639" y2="1123.065">
+   <stop offset="0" style="stop-opacity:1; stop-color:#A7CEE3"/>
+   <stop offset="0.384314" style="stop-opacity:1; stop-color:#6AAEDB"/>
+   <stop offset="0.54902" style="stop-opacity:1; stop-color:#62B8FF"/>
+   <stop offset="1" style="stop-opacity:1; stop-color:#2D8ED3"/>
+  </linearGradient>
+ </defs>
+ <g id="Layer_x0020_1">
+  <metadata id="CorelCorpID_0Corel-Layer"/>
+  <polygon class="fil0" points="531.942,531.574 550.775,461.287 569.608,391 518.155,339.546 466.702,288.093 396.414,306.926 326.128,325.759 307.295,396.046 288.462,466.333 339.915,517.786 391.368,569.24 461.655,550.406 "/>
+  <polygon class="fil1" points="534.472,1568.34 553.304,1638.627 572.138,1708.914 520.684,1760.367 469.231,1811.821 398.944,1792.987 328.657,1774.154 309.824,1703.868 290.991,1633.58 342.444,1582.127 393.898,1530.674 464.185,1549.507 "/>
+  <polygon class="fil2" points="1572.673,1572.305 1642.96,1553.472 1713.247,1534.639 1764.701,1586.092 1816.154,1637.545 1797.321,1707.833 1778.488,1778.119 1708.201,1796.952 1637.914,1815.786 1586.461,1764.332 1535.007,1712.879 1553.841,1642.592 "/>
+  <polygon class="fil3" points="1786.511,316.3 1805.344,386.587 1824.177,456.874 1772.724,508.328 1721.27,559.781 1650.983,540.948 1580.696,522.115 1561.864,451.828 1543.03,381.541 1594.484,330.088 1645.937,278.634 1716.224,297.468 "/>
+  <path class="fil4" d="M1106.235 1722.356c16.185,16.816 32.37,33.631 45.823,52.758 13.452,19.127 24.17,40.565 31.655,67.91 7.485,27.347 11.735,60.6 15.985,93.855l145.166 -145.166c90.547,-90.547 136.535,-216.163 126.692,-335.179 -95.978,-7.741 -263.253,-112.85 -268.401,-117.998l-22.929 -22.929c91.509,91.509 91.509,241.249 -0.001,332.758l-73.99 73.991z"/>
+  <path class="fil5" d="M770.278 1185.017c-91.51,91.51 -241.249,91.51 -332.758,0.001l-67.943 -67.942c-25.168,21.228 -50.337,42.455 -76.636,56.38 -26.298,13.924 -53.725,20.544 -80.208,20.859 -21.376,0.255 -42.137,-3.6 -62.779,-8.246l157.364 157.364c163.338,163.338 430.615,163.338 593.953,0l440.737 -440.737c163.337,-163.337 163.337,-430.615 0,-593.952l-292.252 -292.251c-9.143,9.143 -18.287,18.287 -27.588,32.947 -9.3,14.66 -18.758,34.837 -24.433,61.004 -5.674,26.167 -7.566,58.323 -5.765,84.266 1.8,25.942 7.293,45.671 15.399,60.894 8.106,15.224 18.825,25.943 29.544,36.662l146.679 146.679c91.509,91.509 91.509,241.25 0,332.759l-413.314 413.313z"/>
+  <path class="fil6" d="M444.988 927.7c91.506,-91.507 241.25,-91.508 332.757,0l65.103 65.103 141.243 -141.243 -84.888 -84.888c-163.337,-163.338 -430.615,-163.338 -593.952,0l-282.409 282.408c11.114,10.483 22.227,20.965 36.768,30.778 14.543,9.813 32.512,18.956 58.994,24.473 26.483,5.517 61.478,7.408 89.26,5.398 27.783,-2.009 81.455,-26.361 96.589,-41.495l140.535 -140.534z"/>
+  <path class="fil7" d="M992.339 379.07c-16.185,-16.816 -32.37,-33.632 -45.823,-52.758 -13.452,-19.127 -24.17,-40.565 -31.655,-67.911 -7.485,-27.347 -11.735,-60.6 -15.985,-93.855l-145.167 145.167c-90.546,90.546 -136.534,216.162 -126.691,335.179 95.978,7.74 263.253,112.849 268.401,117.997l22.929 22.929c-91.509,-91.509 -91.509,-241.248 0.001,-332.758l73.99 -73.99z"/>
+  <path class="fil8" d="M1328.296 916.408c91.51,-91.51 241.249,-91.51 332.758,-0.001l67.942 67.942c25.169,-21.227 50.338,-42.455 76.637,-56.379 26.298,-13.924 53.725,-20.544 80.208,-20.86 21.376,-0.254 42.137,3.6 62.779,8.246l-157.364 -157.364c-163.338,-163.337 -430.615,-163.337 -593.953,0l-440.737 440.737c-163.337,163.338 -163.337,430.615 0,593.953l292.252 292.251c9.143,-9.143 18.287,-18.287 27.588,-32.947 9.3,-14.661 18.758,-34.837 24.432,-61.004 5.675,-26.167 7.567,-58.324 5.766,-84.266 -1.801,-25.943 -7.293,-45.671 -15.399,-60.895 -8.106,-15.223 -18.825,-25.942 -29.544,-36.661l-146.68 -146.68c-91.508,-91.509 -91.508,-241.249 0.001,-332.758l413.314 -413.314z"/>
+  <path class="fil9" d="M1653.586 1173.726c-91.506,91.506 -241.25,91.508 -332.757,0l-65.104 -65.103 -141.242 141.242 84.888 84.889c163.337,163.337 430.615,163.337 593.952,0l282.408 -282.409c-11.113,-10.483 -22.226,-20.965 -36.767,-30.778 -14.543,-9.812 -32.512,-18.955 -58.994,-24.473 -26.483,-5.517 -61.478,-7.408 -89.26,-5.398 -27.783,2.01 -81.455,26.361 -96.589,41.495l-140.535 140.535z"/>
+ </g>
+</svg>

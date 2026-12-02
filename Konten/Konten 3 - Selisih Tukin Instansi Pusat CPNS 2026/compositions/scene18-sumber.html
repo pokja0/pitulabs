@@ -1,0 +1,67 @@
+<template>
+  <style>
+    @import url('assets/b1-theme.css');
+    @import url('assets/b1-notebook.css');
+    #root { position: absolute; inset: 0; }
+
+    .hdr { position: absolute; left: 120px; top: 356px; width: 850px; }
+    .hdr .nb-title { margin-top: 12px; font-size: 54px; }
+    .hdr .nb-note { font-size: 32px; margin-top: 8px; }
+
+    .listwrap { position: absolute; left: 120px; top: 690px; width: 840px; display: flex; gap: 28px; }
+    .col { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .li { display: flex; justify-content: space-between; gap: 10px; font: 700 28px var(--font-sans); color: var(--ink); border-bottom: 1.5px solid #E2E8F0; padding: 4px 0; }
+    .li i { font-style: normal; color: var(--slate); font-weight: 700; white-space: nowrap; }
+    .li.h { color: var(--blue); }
+  </style>
+
+  <div id="root" class="b1-scene" data-composition-id="scene18-sumber" data-width="1080" data-height="1920">
+    <div id="page-18" class="nb-page">
+      <div class="hdr">
+        <div id="kicker-18" class="nb-kicker">Disclaimer sumber perpres</div>
+        <h1 id="headline-18" class="nb-title">Daftar 24 Perpres Tukin</h1>
+        <div class="nb-note">Arsip internet — cek berkala.</div>
+      </div>
+
+      <div class="listwrap">
+        <div id="col1-18" class="col"></div>
+        <div id="col2-18" class="col"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="scene18-sumber"]');
+      const page = root.querySelector('#page-18');
+      const col1 = root.querySelector('#col1-18');
+      const col2 = root.querySelector('#col2-18');
+
+      const data = [
+        ['BPK', '188/2014'], ['BPKP', '34/2023'], ['BIN', '203/2024'], ['Kejaksaan', '29/2020'],
+        ['Mahkamah Agung', '8/2020'], ['Polri', '103/2018'], ['Kemenkeu (DJP)', '111/2017'], ['Kemenkum', '28/2025'],
+        ['Kemenimipas', '30/2025'], ['KemenHAM', '29/2025'], ['Kemenag', '130/2018'], ['Kemenkes', '127/2018'],
+        ['Kemendikdasmen', '18/2025'], ['Diktisaintek', '19/2025'], ['Kemenhut', '34/2025'], ['KKP', '131/2017'],
+        ['Kemenkop', '38/2025'], ['Kementan', '121/2018'], ['Kemlu', '124/2018'], ['Kemenpora', '47/2025'],
+        ['Kemendukbangga', '4/2024'], ['BPS', '99/2018'], ['BSSN', '12/2020'], ['BGN', '74/2025'],
+      ];
+      function renderCol(col, rows) {
+        col.innerHTML = rows.map(function (r) {
+          return '<div class="li"><span>' + r[0] + '</span><i>' + r[1] + '</i></div>';
+        }).join('');
+      }
+      renderCol(col1, data.slice(0, 12));
+      renderCol(col2, data.slice(12));
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(page, { x: 44, rotate: 0.5, opacity: 1 }, { x: 0, rotate: 0, opacity: 1, duration: 0.38, ease: 'power3.out' }, 0)
+        .fromTo('#col1-18', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 }, 0.35)
+        .fromTo('#col2-18', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45 }, 0.55);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene18-sumber'] = tl;
+    })();
+  </script>
+</template>

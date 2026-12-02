@@ -1,0 +1,143 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: var(--font-display, "Poppins", sans-serif); color: #063459; }
+    .s8-wrap { position: absolute; inset: 0; z-index: 1; }
+    .s8-header-wrap {
+      position: absolute;
+      left: 124px;
+      top: 378px;
+      width: 756px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .s8-logo-card {
+      width: 132px;
+      height: 132px;
+      background: #FFFFFF;
+      border: 4px solid #063459;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .s8-logo-card img { width: 100px; height: 100px; object-fit: contain; }
+    .s8-title { font-size: 50px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; color: #063459; }
+    .s8-sub { margin-top: 8px; font-size: 28px; font-weight: 600; color: #4B5A68; }
+    .s8-tag-wrap {
+      position: absolute;
+      left: 124px;
+      top: 574px;
+      width: 756px;
+      z-index: 3;
+      background: #FFFFFF;
+      border: 4px solid #C92A15;
+      border-radius: 20px;
+      padding: 26px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .s8-tag-main { font-size: 38px; font-weight: 800; color: #063459; }
+    .s8-tag-pill {
+      background: #FEE2E2;
+      color: #C92A15;
+      border-radius: 9999px;
+      padding: 10px 24px;
+      font-size: 32px;
+      font-weight: 800;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene08-kemenperin" data-width="1080" data-height="1920">
+    <div id="s8-scene-clip" class="clip s8-wrap" data-start="0" data-duration="4.55" data-track-index="0">
+      <div id="s8-whip-inner" style="position:absolute;inset:0;">
+        <svg id="s8-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+          <g id="s8-floor"></g>
+          <g id="s8-door"></g>
+          <g id="s8-crowd"></g>
+          <g id="s8-hero"></g>
+        </svg>
+
+        <div id="s8-tag" class="s8-tag-wrap">
+          <div class="s8-tag-main">21 kursi · 258 pelamar</div>
+          <div class="s8-tag-pill">PENUH SESAK</div>
+        </div>
+      </div>
+
+      <div class="s8-header-wrap">
+        <div class="s8-logo-card"><img src="assets/logos/logo-kemenperin.png" alt="Kemenperin" /></div>
+        <div style="min-width:0;flex:1;">
+          <h1 class="s8-title">KEMENTERIAN<br />PERINDUSTRIAN</h1>
+          <p class="s8-sub">Formasi identik · Pintu sesak</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DUR = 4.55;
+      const P = window.PituExplainer;
+      P.drawFloorLine(document.getElementById("s8-floor"), 1510, 96, 940);
+      P.drawDoor(document.getElementById("s8-door"), {
+        x: 785,
+        floorY: 1510,
+        width: 205,
+        height: 430,
+        openRatio: 0.08,
+        accentColor: "#C92A15",
+        innerColor: "#FEE2E2",
+        locked: true,
+      });
+
+      const crowdGroup = document.getElementById("s8-crowd");
+      const crowdXs = [675, 610, 545, 480, 415, 352, 290];
+      const crowdNodes = crowdXs.map((x, idx) => {
+        const g = P.el("g", { id: `s8-c-${idx}` }, crowdGroup);
+        return { g, baseX: x, phase: idx * 0.85 };
+      });
+      const hero = document.getElementById("s8-hero");
+
+      function renderAt(t) {
+        const push = Math.min(1, Math.max(0, (t - 0.5) / 3.8));
+        crowdNodes.forEach(({ g, baseX, phase }, idx) => {
+          const x = baseX + push * (16 - idx * 2.0);
+          g.setAttribute("transform", `translate(${x.toFixed(1)}, 1510)`);
+          P.updateCharacter(g, {
+            role: "crowd",
+            scale: 1.54 + (idx % 2) * 0.04,
+            facing: 1,
+            mood: "stressed",
+            walkPhase: t > 0.4 && t < 4.2 ? t * 4.5 + phase : null,
+            leanDeg: 5,
+            leftArm: [-8, 12],
+            rightArm: [18, 16],
+          });
+        });
+
+        hero.setAttribute("transform", `translate(${(188 + push * 24).toFixed(1)}, 1510)`);
+        P.updateCharacter(hero, {
+          role: "hero",
+          scale: 1.68,
+          facing: 1,
+          mood: "shocked",
+          leanDeg: -4,
+          leftArm: [-18, 18],
+          rightArm: [28, 22],
+        });
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const driver = { t: 0 };
+      tl.fromTo(driver, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => renderAt(driver.t) }, 0);
+      tl.fromTo("#s8-whip-inner", { x: 260 }, { x: 0, duration: 0.34, ease: "power3.out" }, 0);
+      tl.fromTo("#s8-tag", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.32, ease: "back.out(1.3)" }, 0.38);
+
+      renderAt(0);
+      window.__timelines["scene08-kemenperin"] = tl;
+    })();
+  </script>
+</template>

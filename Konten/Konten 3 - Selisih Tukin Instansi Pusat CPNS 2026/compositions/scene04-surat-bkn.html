@@ -1,0 +1,66 @@
+<template>
+  <style>
+    @import url('assets/b1-theme.css');
+    @import url('assets/b1-notebook.css');
+    #root { position: absolute; inset: 0; }
+
+    .hdr { position: absolute; left: 120px; top: 356px; width: 840px; }
+    .hdr .nb-title { margin-top: 16px; font-size: 68px; }
+
+    .big24 { position: absolute; left: 112px; top: 690px; width: 330px; }
+    .big24 .nb-num { font-size: 300px; }
+    .big24 .cap { width: 250px; font: 800 28px var(--font-sans); letter-spacing: .05em; line-height: 1.3; color: var(--slate); margin-top: 6px; }
+
+    .ticks { position: absolute; left: 470px; top: 760px; width: 480px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 30px 26px; }
+    .tick { height: 54px; width: 5px; background: var(--ink); border-radius: 3px; justify-self: center; }
+
+    .stamp-wrap { position: absolute; left: 520px; top: 1030px; }
+  </style>
+
+  <div id="root" class="b1-scene" data-composition-id="scene04-surat-bkn" data-width="1080" data-height="1920">
+    <div id="page-04" class="nb-page">
+      <div class="hdr">
+        <div id="kicker-04" class="nb-kicker">Surat BKN 7758/2026</div>
+        <h1 id="headline-04" class="nb-title">Kenapa bisa <span class="nb-ul red">jomplang?</span></h1>
+      </div>
+
+      <div class="big24">
+        <div class="cap">INSTANSI DI SURAT BKN</div>
+        <div class="nb-num">24</div>
+      </div>
+
+      <div id="ticks-04" class="ticks"></div>
+
+      <div id="stamp-04" class="stamp-wrap"><span class="nb-stamp">100% pusat</span></div>
+
+      <svg id="ink-04" class="nb-ink" viewBox="0 0 1080 1920"></svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="scene04-surat-bkn"]');
+      const page = root.querySelector('#page-04');
+      const kicker = root.querySelector('#kicker-04');
+      const headline = root.querySelector('#headline-04');
+      const big24 = root.querySelector('.big24');
+      const ticks = root.querySelector('#ticks-04');
+      const stamp = root.querySelector('#stamp-04');
+      const ink = root.querySelector('#ink-04');
+
+      let tickHtml = '';
+      for (let i = 0; i < 24; i++) tickHtml += '<i class="tick"></i>';
+      ticks.innerHTML = tickHtml;
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(page, { x: 44, rotate: 0.5, opacity: 1 }, { x: 0, rotate: 0, opacity: 1, duration: 0.38, ease: 'power3.out' }, 0)
+        .fromTo(big24, { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.34, ease: 'sine.out' }, 0.9)
+        .fromTo(ticks.children, { opacity: 0, scaleY: 0.2 }, { opacity: 1, scaleY: 1, duration: 0.18, stagger: 0.055, ease: 'power2.out' }, 1.7);
+      NB.pop(tl, stamp, 3.25, 0.34);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene04-surat-bkn'] = tl;
+    })();
+  </script>
+</template>

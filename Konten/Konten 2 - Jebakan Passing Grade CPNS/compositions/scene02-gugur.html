@@ -1,0 +1,169 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: var(--font-display, "Poppins", sans-serif); color: #063459; }
+    .s2-stage { position: absolute; inset: 0; z-index: 1; }
+    .s2-title-wrap { position: absolute; left: 124px; top: 378px; width: 756px; z-index: 3; }
+    .s2-title { font-size: 68px; font-weight: 800; line-height: 1.14; letter-spacing: -0.02em; color: #063459; }
+    .s2-hero-wrap {
+      position: absolute;
+      left: 124px;
+      top: 570px;
+      width: 756px;
+      z-index: 3;
+      background: #FFFFFF;
+      border: 4px solid #063459;
+      border-radius: 22px;
+      padding: 26px 36px;
+    }
+    .s2-num {
+      font-size: 124px;
+      font-weight: 900;
+      line-height: 1.0;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: #063459;
+    }
+    .s2-badge {
+      display: inline-block;
+      margin-top: 14px;
+      background: #C92A15;
+      color: #FFFFFF;
+      border-radius: 9999px;
+      padding: 10px 26px;
+      font-size: 34px;
+      font-weight: 700;
+    }
+    .s2-sub { margin-top: 12px; font-size: 32px; font-weight: 600; color: #4B5A68; }
+    .s2-ticket-drop {
+      position: absolute;
+      left: 315px;
+      top: 1146px;
+      width: 146px;
+      background: #FFFFFF;
+      border: 4px solid #063459;
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 40px;
+      font-weight: 900;
+      color: #063459;
+      z-index: 2;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene02-gugur" data-width="1080" data-height="1920">
+    <div id="s2-stage-clip" class="clip s2-stage" data-start="0" data-duration="5" data-track-index="0">
+      <svg id="s2-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <g id="s2-floor"></g>
+        <g id="s2-crowd-1"></g>
+        <g id="s2-crowd-2"></g>
+        <g id="s2-crowd-3"></g>
+        <g id="s2-hero"></g>
+      </svg>
+    </div>
+
+    <div id="s2-title-clip" class="clip s2-title-wrap" data-start="0" data-duration="5" data-track-index="1">
+      <h1 id="s2-title" class="s2-title">422.726 GUGUR<br />SEBELUM SKB</h1>
+    </div>
+
+    <div id="s2-hero-clip" class="clip s2-hero-wrap" data-start="0.1" data-duration="4.9" data-track-index="2">
+      <div id="s2-num" class="s2-num">0</div>
+      <div class="s2-badge">PESERTA LULUS PG YANG GUGUR</div>
+      <div class="s2-sub">706.221 lulus PG &#8594; hanya 283.495 ke SKB</div>
+    </div>
+
+    <div id="s2-ticket-clip" class="clip s2-ticket-drop" data-start="0.4" data-duration="4.6" data-track-index="3">
+      <span id="s2-ticket-inner">311</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DUR = 5.0;
+      const P = window.PituExplainer;
+      P.drawFloorLine(document.getElementById("s2-floor"), 1510, 96, 940);
+
+      const hero = document.getElementById("s2-hero");
+      const c1 = document.getElementById("s2-crowd-1");
+      const c2 = document.getElementById("s2-crowd-2");
+      const c3 = document.getElementById("s2-crowd-3");
+      const numEl = document.getElementById("s2-num");
+
+      function fmtId(n) {
+        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      }
+
+      function renderAt(t) {
+        // Protagonist drops shoulders gradually as ticket falls
+        const slump = Math.min(1, Math.max(0, (t - 1.2) / 1.0));
+        hero.setAttribute("transform", "translate(235, 1510)");
+        P.updateCharacter(hero, {
+          role: "hero",
+          scale: 1.72,
+          facing: 1,
+          mood: t < 1.3 ? "shocked" : "stressed",
+          slump: slump * 0.65,
+          leanDeg: slump * 10,
+          headTiltDeg: slump * 12,
+          lookY: 2,
+          leftArm: [-8, 12],
+          rightArm: [12, 18],
+        });
+
+        // 3 grey silhouettes walking bowed leftwards across spacious floor
+        const walkT = Math.max(0, t - 0.6);
+        const x1 = Math.max(460, 860 - walkT * 92);
+        const x2 = Math.max(600, 900 - Math.max(0, t - 1.1) * 82);
+        const x3 = Math.max(740, 910 - Math.max(0, t - 1.7) * 68);
+
+        [
+          [c1, x1, 0],
+          [c2, x2, 1.3],
+          [c3, x3, 2.5],
+        ].forEach(([node, xPos, ph]) => {
+          const op = t < 0.5 ? 0 : Math.min(1, (t - 0.5) * 2);
+          node.setAttribute("transform", `translate(${xPos.toFixed(1)}, 1510)`);
+          P.updateCharacter(node, {
+            role: "crowd",
+            scale: 1.56,
+            facing: -1,
+            mood: "stressed",
+            walkPhase: walkT * 5.2 + ph,
+            leanDeg: 9,
+            headTiltDeg: 10,
+            leftArm: [-8, 10],
+            rightArm: [8, 12],
+            opacity: op,
+          });
+        });
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const driver = { t: 0, val: 0 };
+      tl.fromTo(driver, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => renderAt(driver.t) }, 0);
+      tl.fromTo(
+        driver,
+        { val: 0 },
+        {
+          val: 422726,
+          duration: 1.35,
+          ease: "power3.out",
+          onUpdate: () => {
+            numEl.textContent = fmtId(driver.val);
+          },
+        },
+        0.2,
+      );
+      tl.fromTo("#s2-hero-clip", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 0.1);
+      tl.fromTo(
+        "#s2-ticket-clip",
+        { y: 0, rotation: 0 },
+        { y: 275, rotation: -14, duration: 0.75, ease: "bounce.out" },
+        1.45,
+      );
+
+      renderAt(0);
+      window.__timelines["scene02-gugur"] = tl;
+    })();
+  </script>
+</template>

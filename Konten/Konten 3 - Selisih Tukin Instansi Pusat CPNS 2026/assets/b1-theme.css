@@ -1,0 +1,265 @@
+@font-face {
+  font-family: 'Archivo Black';
+  src: url('fonts/ArchivoBlack-Regular.woff2') format('woff2');
+  font-display: block;
+}
+@font-face {
+  font-family: 'Noto Sans';
+  src: url('fonts/NotoSans.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: block;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('fonts/JetBrainsMono-Regular.woff2') format('woff2');
+  font-display: block;
+}
+@font-face {
+  font-family: 'Fredoka';
+  src: url('fonts/Fredoka-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Fredoka';
+  src: url('fonts/Fredoka-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('fonts/PlusJakartaSans-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('fonts/PlusJakartaSans-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('fonts/PlusJakartaSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('fonts/PlusJakartaSans-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Caveat';
+  src: url('fonts/Caveat-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+:root {
+  --paper: #FCFCFB;
+  --paper-soft: #EEF4F9;
+  --card-fill: #FFFFFF;
+  --ink: #063459;
+  --navy: #063459;
+  --amber: #FD9E07;
+  --amber-soft: #FFF4E0;
+  --red: #EB2E33;
+  --red-soft: #FBD9DA;
+  --green: #047857;
+  --green-soft: #D1FAE5;
+  --blue: #2C99D6;
+  --blue-soft: #E0F2FE;
+  --slate: #475569;
+  --crowd: #64748B;
+  --font-display: 'Archivo Black', sans-serif;
+  --font-sans: 'Noto Sans', sans-serif;
+  --font-hand: 'JetBrains Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.b1-scene {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  background-color: var(--paper);
+  overflow: hidden;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* B1: faint square grid only — no vignette, no colour wash */
+.b1-scene::before {
+  content: none;
+}
+
+.b1-svg-stage {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  pointer-events: none;
+}
+
+.b1-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #F8FAFC;
+  font-family: var(--font-sans);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 2.5px solid var(--ink);
+  box-shadow: none;
+}
+
+.b1-kicker.amber {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+.b1-kicker.red {
+  background: var(--red);
+  color: #F8FAFC;
+}
+
+.b1-kicker.green {
+  background: var(--green);
+  color: #F8FAFC;
+}
+
+.b1-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.b1-sub {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--slate);
+  line-height: 1.32;
+}
+
+.b1-hand-note {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  color: var(--red);
+  line-height: 1.15;
+}
+
+.b1-mark-hl {
+  display: inline;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, transparent 62%, var(--amber-soft) 62%, var(--amber-soft) 96%, transparent 96%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.b1-mark-hl.red {
+  background: linear-gradient(180deg, transparent 54%, var(--red-soft) 54%, var(--red-soft) 94%, transparent 94%);
+}
+
+.b1-mark-hl.green {
+  background: linear-gradient(180deg, transparent 54%, var(--green-soft) 54%, var(--green-soft) 94%, transparent 94%);
+}
+
+.b1-card {
+  position: relative;
+  background: var(--card-fill);
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.b1-card.navy {
+  background: var(--navy);
+  color: #F8FAFC;
+}
+
+.b1-card.amber {
+  background: #E8F5FC;
+}
+
+.b1-card.red {
+  background: #FCE9EA;
+  border-color: var(--red);
+}
+
+.b1-card.green {
+  background: #E6F7F1;
+  border-color: var(--green);
+}
+
+.b1-stamp {
+  display: inline-block;
+  padding: 10px 24px;
+  border: 3.5px solid var(--red);
+  border-radius: 10px;
+  color: var(--red);
+  background: rgba(255, 255, 255, 0.94);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 36px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+
+.b1-stamp.green {
+  border-color: var(--green);
+  color: var(--green);
+  box-shadow: none;
+}
+
+.b1-logo-chip {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background: #FFFFFF;
+  border: 3px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  flex-shrink: 0;
+}
+
+.b1-logo-chip img,
+.mini-chip img,
+.pill-img img,
+.mini-logo img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}

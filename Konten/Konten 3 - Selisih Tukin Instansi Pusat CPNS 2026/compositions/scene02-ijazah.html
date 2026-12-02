@@ -1,0 +1,74 @@
+<template>
+  <style>
+    @import url('assets/b1-theme.css');
+    @import url('assets/b1-notebook.css');
+    #root { position: absolute; inset: 0; }
+
+    .hdr { position: absolute; left: 120px; top: 356px; width: 840px; }
+    .hdr .nb-title { margin-top: 16px; font-size: 56px; }
+
+    .cv { position: absolute; width: 380px; padding: 24px 24px 22px; }
+    .cv-a { left: 112px; top: 716px; transform: rotate(-1.6deg); }
+    .cv-b { left: 516px; top: 962px; width: 444px; transform: rotate(1.6deg); }
+    .cv .lbl { font: 800 28px var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--slate); }
+    .cv .big { font-family: var(--font-display); font-weight: 700; font-size: 36px; line-height: 1.12; color: var(--ink); margin-top: 8px; }
+    .cv .sub { font: 700 28px var(--font-sans); color: var(--blue); margin-top: 6px; }
+    .cv .note { font: 700 28px var(--font-sans); color: var(--slate); margin-top: 10px; }
+
+    .ghi { position: absolute; left: 120px; top: 1034px; font-family: var(--font-hand); font-weight: 700; font-size: 190px; color: rgba(44,153,214,.2); line-height: 1; }
+  </style>
+
+  <div id="root" class="b1-scene" data-composition-id="scene02-ijazah" data-width="1080" data-height="1920">
+    <div id="page-02" class="nb-page">
+      <div class="hdr">
+        <div id="kicker-02" class="nb-kicker">Contoh nyata</div>
+        <h1 id="headline-02" class="nb-title">Lulusan <span class="nb-ul">S-1 Sistem Informasi</span><br />bisa melamar ke mana?</h1>
+      </div>
+
+      <div id="a-02" class="nb-scrap cv cv-a">
+        <div class="nb-tape" style="left:140px; top:-15px"></div>
+        <div class="lbl">Ijazah</div>
+        <div class="big">S-1 Sistem Informasi</div>
+        <div class="note">Lulusan IT, bukan cuma coding.</div>
+      </div>
+
+      <div id="b-02" class="nb-scrap cv cv-b">
+        <div class="nb-tape" style="left:132px; top:-15px; transform:rotate(2deg)"></div>
+        <div class="lbl">Formasi CPNS 2026</div>
+        <div class="big">Pranata Komputer</div>
+        <div class="sub">Ahli Pertama · Golongan III/a</div>
+      </div>
+
+      <div class="ghi" data-layout-ignore="true" aria-hidden="true">&lt;/&gt;</div>
+
+      <svg id="ink-02" class="nb-ink" viewBox="0 0 1080 1920"></svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="scene02-ijazah"]');
+      const page = root.querySelector('#page-02');
+      const kicker = root.querySelector('#kicker-02');
+      const headline = root.querySelector('#headline-02');
+      const a = root.querySelector('#a-02');
+      const b = root.querySelector('#b-02');
+      const ink = root.querySelector('#ink-02');
+
+      const ar = NB.arrow(452, 872, 546, 946, 1.2, 11);
+      ink.innerHTML =
+        '<path class="l1" d="' + ar.body + '" stroke="#2C99D6" stroke-width="5"/>' +
+        '<path class="l1" d="' + ar.head + '" stroke="#2C99D6" stroke-width="5"/>';
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(page, { x: 44, rotate: 0.5, opacity: 1 }, { x: 0, rotate: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 0);
+      NB.pop(tl, a, 0.55, 0.34);
+      NB.pop(tl, b, 3.0, 0.36);
+      NB.drawIn(tl, Array.from(ink.querySelectorAll('.l1')), 2.2, 0.55);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene02-ijazah'] = tl;
+    })();
+  </script>
+</template>

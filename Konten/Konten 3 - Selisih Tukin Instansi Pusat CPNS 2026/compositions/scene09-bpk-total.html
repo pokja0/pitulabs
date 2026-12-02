@@ -1,0 +1,74 @@
+<template>
+  <style>
+    @import url('assets/b1-theme.css');
+    @import url('assets/b1-notebook.css');
+    #root { position: absolute; inset: 0; }
+
+    .hdr { position: absolute; left: 120px; top: 356px; width: 840px; }
+    .hdr .nb-title { margin-top: 14px; font-size: 58px; }
+
+    .strip { position: absolute; left: 124px; width: 650px; padding: 18px 26px; display: flex; align-items: center; justify-content: space-between; }
+    .st1 { top: 712px; transform: rotate(-1.2deg); }
+    .st2 { top: 826px; transform: rotate(0.8deg); }
+    .st3 { top: 940px; transform: rotate(-0.6deg); }
+    .strip .lab { font: 800 28px var(--font-sans); color: var(--slate); letter-spacing: .04em; }
+    .strip .val { font-family: var(--font-sans); font-weight: 700; font-size: 52px; color: var(--ink); line-height: 1; }
+    .st2 .val { color: var(--blue); }
+
+    .total { position: absolute; left: 369px; top: 1062px; width: 400px; padding: 18px 24px 22px; transform: rotate(-1.4deg); }
+    .total .cap { font: 800 28px var(--font-sans); color: var(--slate); letter-spacing: .05em; }
+    .total .num { font-family: var(--font-hand); font-weight: 700; font-size: 88px; color: var(--red); line-height: .95; margin-top: 4px; }
+    .total .num { font: 700 56px/1 "Noto Sans", sans-serif; white-space: nowrap; }
+  </style>
+
+  <div id="root" class="b1-scene" data-composition-id="scene09-bpk-total" data-width="1080" data-height="1920">
+    <div id="page-09" class="nb-page">
+      <div class="hdr">
+        <div id="kicker-09" class="nb-kicker">BPK RI · Kelas 8</div>
+        <h1 id="headline-09" class="nb-title">Totalnya bisa<br /><span class="nb-ul red">Rp17–18 juta?</span></h1>
+      </div>
+
+      <div id="st1-09" class="nb-scrap strip st1"><span class="lab">Gaji pokok</span><span class="val">Rp2,79 jt</span></div>
+      <div id="st2-09" class="nb-scrap strip st2"><span class="lab">Tukin Kelas 8</span><span class="val">Rp7,52 jt</span></div>
+      <div id="st3-09" class="nb-scrap strip st3"><span class="lab">Tunjangan lain</span><span class="val">?</span></div>
+
+      <div id="total-09" class="nb-scrap total">
+        <div class="cap">TOTAL PER BULAN</div>
+        <div class="num">Rp17–18 jt</div>
+      </div>
+
+      <svg id="ink-09" class="nb-ink" viewBox="0 0 1080 1920"></svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="scene09-bpk-total"]');
+      const page = root.querySelector('#page-09');
+      const st1 = root.querySelector('#st1-09');
+      const st2 = root.querySelector('#st2-09');
+      const st3 = root.querySelector('#st3-09');
+      const total = root.querySelector('#total-09');
+      const ink = root.querySelector('#ink-09');
+
+      const ar = NB.arrow(385, 1020, 399, 1054, 0.6, 61);
+      ink.innerHTML =
+        '<path class="l1" d="' + ar.body + '" stroke="#EB2E33" stroke-width="3.5"/>' +
+        '<path class="l1" d="' + ar.head + '" stroke="#EB2E33" stroke-width="3.5"/>' +
+        '<path class="l2" d="' + NB.loop(567, 1161, 178, 50, 63) + '" stroke="#EB2E33" stroke-width="4.5"/>';
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(page, { x: 44, rotate: 0.5, opacity: 1 }, { x: 0, rotate: 0, opacity: 1, duration: 0.38, ease: 'power3.out' }, 0);
+      NB.pop(tl, st1, 0.5, 0.34);
+      NB.pop(tl, st2, 2.1, 0.34);
+      NB.pop(tl, st3, 3.6, 0.34);
+      NB.drawIn(tl, Array.from(ink.querySelectorAll('.l1')), 4.6, 0.35);
+      NB.pop(tl, total, 4.9, 0.36);
+      NB.drawIn(tl, Array.from(ink.querySelectorAll('.l2')), 6.4, 0.6);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene09-bpk-total'] = tl;
+    })();
+  </script>
+</template>

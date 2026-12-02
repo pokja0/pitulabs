@@ -1,0 +1,70 @@
+<template>
+  <style>
+    @import url('assets/b1-theme.css');
+    @import url('assets/b1-notebook.css');
+    #root { position: absolute; inset: 0; }
+
+    .hdr { position: absolute; left: 120px; top: 356px; width: 840px; }
+    .hdr .nb-title { margin-top: 14px; font-size: 60px; }
+
+    .pay { position: absolute; left: 120px; top: 658px; width: 650px; padding: 34px 36px 30px; transform: rotate(-1.2deg); }
+    .pay .lbl { font: 800 28px var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--slate); }
+    .pay .num { font-family: var(--font-hand); font-weight: 700; font-size: 128px; line-height: .9; color: var(--ink); margin-top: 6px; }
+    .pay .num small { font-size: 54px; color: var(--slate); }
+    .pay .meta { font: 700 28px var(--font-sans); color: var(--slate); margin-top: 12px; }
+
+    .row { position: absolute; left: 120px; top: 962px; display: flex; flex-direction: column; align-items: flex-start; gap: 9px; }
+    .row .nb-chip { font-size: 28px; padding: 8px 16px; }
+    .row b { color: var(--green); }
+    .pay .num { font: 700 102px/1 "Noto Sans", sans-serif; white-space: nowrap; }
+  </style>
+
+  <div id="root" class="b1-scene" data-composition-id="scene06-gaji-pokok" data-width="1080" data-height="1920">
+    <div id="page-06" class="nb-page">
+      <div class="hdr">
+        <div id="kicker-06" class="nb-kicker">Gaji pokok · PP No. 5/2024</div>
+        <h1 id="headline-06" class="nb-title">Golongan III/a <span class="nb-ul green">seragam nasional</span></h1>
+      </div>
+
+      <div id="pay-06" class="nb-scrap pay">
+        <div class="nb-tape" style="left:330px; top:-15px"></div>
+        <div class="lbl">Gaji pokok per bulan</div>
+        <div class="num">Rp2,79 <small>jt</small></div>
+        <div class="meta">Berlaku untuk CPNS Golongan III/a · masa kerja 0 tahun</div>
+      </div>
+
+      <div id="row-06" class="row">
+        <span class="nb-chip">Polri <b>= Rp2,79 jt</b></span>
+        <span class="nb-chip">BPK <b>= Rp2,79 jt</b></span>
+        <span class="nb-chip">Kemenag <b>= Rp2,79 jt</b></span>
+      </div>
+
+      <svg id="ink-06" class="nb-ink" viewBox="0 0 1080 1920"></svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="scene06-gaji-pokok"]');
+      const page = root.querySelector('#page-06');
+      const kicker = root.querySelector('#kicker-06');
+      const headline = root.querySelector('#headline-06');
+      const pay = root.querySelector('#pay-06');
+      const row = root.querySelector('#row-06');
+      const ink = root.querySelector('#ink-06');
+
+      ink.innerHTML =
+        '<path class="l1" d="' + NB.loop(677, 742, 76, 42, 31) + '" stroke="#2C99D6" stroke-width="4.5"/>';
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(page, { x: 44, rotate: 0.5, opacity: 1 }, { x: 0, rotate: 0, opacity: 1, duration: 0.38, ease: 'power3.out' }, 0);
+      NB.pop(tl, pay, 0.5, 0.36);
+      NB.drawIn(tl, Array.from(ink.querySelectorAll('.l1')), 1.9, 0.5);
+      tl.fromTo(row.children, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.16, ease: 'power2.out' }, 3.0);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene06-gaji-pokok'] = tl;
+    })();
+  </script>
+</template>

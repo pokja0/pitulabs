@@ -1,0 +1,116 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: var(--font-display, "Poppins", sans-serif); color: #063459; }
+    .s10-stage { position: absolute; inset: 0; z-index: 1; }
+    .s10-title-wrap { position: absolute; left: 124px; top: 378px; width: 756px; z-index: 3; }
+    .s10-title { font-size: 66px; font-weight: 800; line-height: 1.14; letter-spacing: -0.02em; color: #063459; }
+    .s10-sub { margin-top: 10px; font-size: 34px; font-weight: 600; color: #4B5A68; }
+    .s10-compare-wrap {
+      position: absolute;
+      left: 124px;
+      top: 580px;
+      width: 756px;
+      z-index: 3;
+      background: #FFFFFF;
+      border: 4px solid #063459;
+      border-radius: 22px;
+      padding: 30px 36px;
+    }
+    .s10-row { margin-bottom: 24px; }
+    .s10-row:last-child { margin-bottom: 0; }
+    .s10-row-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+    .s10-row-lbl { font-size: 34px; font-weight: 700; color: #063459; }
+    .s10-row-val { font-size: 48px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .s10-track { width: 100%; height: 28px; background: #EEF3F7; border-radius: 9999px; overflow: hidden; }
+    .s10-bar-green { width: 58%; height: 100%; background: #15803D; border-radius: 9999px; }
+    .s10-bar-red { width: 90%; height: 100%; background: #C92A15; border-radius: 9999px; }
+  </style>
+
+  <div id="root" data-composition-id="scene10-skor403" data-width="1080" data-height="1920">
+    <div id="s10-stage-clip" class="clip s10-stage" data-start="0" data-duration="3.65" data-track-index="0">
+      <svg id="s10-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <g id="s10-floor"></g>
+        <g id="s10-door"></g>
+        <g id="s10-c1"></g>
+        <g id="s10-c2"></g>
+        <g id="s10-c3"></g>
+        <g id="s10-hero"></g>
+      </svg>
+    </div>
+
+    <div id="s10-title-clip" class="clip s10-title-wrap" data-start="0" data-duration="3.65" data-track-index="1">
+      <h1 class="s10-title">LOLOS TERENDAH: 403</h1>
+      <p class="s10-sub">Skor paling bawah di Kemenperin sudah setinggi ini</p>
+    </div>
+
+    <div id="s10-compare-clip" class="clip s10-compare-wrap" data-start="0.3" data-duration="3.35" data-track-index="2">
+      <div class="s10-row">
+        <div class="s10-row-head">
+          <span class="s10-row-lbl">Kejaksaan Agung (Terendah)</span>
+          <span class="s10-row-val" style="color:#15803D;">336</span>
+        </div>
+        <div class="s10-track"><div id="s10-b1" class="s10-bar-green"></div></div>
+      </div>
+      <div class="s10-row">
+        <div class="s10-row-head">
+          <span class="s10-row-lbl">Kemenperin (Terendah)</span>
+          <span class="s10-row-val" style="color:#C92A15;">403</span>
+        </div>
+        <div class="s10-track"><div id="s10-b2" class="s10-bar-red"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DUR = 3.65;
+      const P = window.PituExplainer;
+      P.drawFloorLine(document.getElementById("s10-floor"), 1510, 96, 940);
+      P.drawDoor(document.getElementById("s10-door"), {
+        x: 785,
+        floorY: 1510,
+        width: 205,
+        height: 425,
+        openRatio: 0.05,
+        accentColor: "#C92A15",
+        innerColor: "#FEE2E2",
+        locked: true,
+      });
+
+      const hero = document.getElementById("s10-hero");
+      const c1 = document.getElementById("s10-c1");
+      const c2 = document.getElementById("s10-c2");
+      const c3 = document.getElementById("s10-c3");
+
+      function renderAt(t) {
+        const sigh = Math.sin(Math.min(1, Math.max(0, (t - 1.1) / 2.0)) * Math.PI);
+        hero.setAttribute("transform", "translate(235, 1510)");
+        P.updateCharacter(hero, {
+          role: "hero",
+          scale: 1.72,
+          facing: 1,
+          mood: "stressed",
+          slump: 0.35 + sigh * 0.35,
+          headTiltDeg: 8 + sigh * 8,
+          leftArm: [-12, 16],
+          rightArm: [30, 42],
+        });
+
+        [515, 595, 675].forEach((cx, i) => {
+          const node = [c1, c2, c3][i];
+          node.setAttribute("transform", `translate(${cx}, 1510)`);
+          P.updateCharacter(node, { role: "crowd", scale: 1.56, facing: 1, mood: "stressed" });
+        });
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const driver = { t: 0 };
+      tl.fromTo(driver, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => renderAt(driver.t) }, 0);
+      tl.fromTo("#s10-b1", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.65, ease: "power3.out" }, 0.45);
+      tl.fromTo("#s10-b2", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.9, ease: "power4.out" }, 0.95);
+
+      renderAt(0);
+      window.__timelines["scene10-skor403"] = tl;
+    })();
+  </script>
+</template>

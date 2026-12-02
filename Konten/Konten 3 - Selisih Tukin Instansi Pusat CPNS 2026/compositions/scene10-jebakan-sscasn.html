@@ -1,0 +1,70 @@
+<template>
+  <style>
+    @import url('assets/b1-theme.css');
+    @import url('assets/b1-notebook.css');
+    #root { position: absolute; inset: 0; }
+
+    .hdr { position: absolute; left: 120px; top: 356px; width: 840px; }
+    .hdr .nb-title { margin-top: 14px; font-size: 58px; }
+
+    .pin { position: absolute; width: 232px; padding: 20px 20px 18px; }
+    .p1 { left: 120px; top: 790px; transform: rotate(-2deg); }
+    .p2 { left: 392px; top: 810px; transform: rotate(1.4deg); }
+    .p3 { left: 664px; top: 790px; transform: rotate(-1.2deg); }
+    .pin .lab { font: 800 28px var(--font-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--slate); }
+    .pin .num { font-family: var(--font-hand); font-weight: 700; font-size: 62px; line-height: .95; color: var(--ink); margin-top: 8px; }
+    .pin .sub { font: 700 28px var(--font-sans); color: var(--slate); margin-top: 4px; }
+    .pin .num.red { color: var(--red); }
+
+    .warn { position: absolute; left: 120px; top: 1088px; width: 96px; height: 84px; }
+    .warn i { position: absolute; inset: 0; border: 3.5px solid var(--red); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+    .warn b { position: absolute; left: 50%; top: 34px; transform: translateX(-50%); font-family: var(--font-hand); font-size: 46px; color: var(--red); }
+    .pin .num { font: 700 40px/1 "Noto Sans", sans-serif; white-space: nowrap; }
+  </style>
+
+  <div id="root" class="b1-scene" data-composition-id="scene10-jebakan-sscasn" data-width="1080" data-height="1920">
+    <div id="page-10" class="nb-page">
+      <div class="hdr">
+        <div id="kicker-10" class="nb-kicker red">Jebakan angka SSCASN</div>
+        <h1 id="headline-10" class="nb-title">Angka portal sering<br /><span class="nb-ul red">bikin salah sangka</span></h1>
+      </div>
+
+      <div id="p1-10" class="nb-scrap pin p1"><div class="nb-tape" style="left:74px; top:-14px"></div><div class="lab">Kemenhut</div><div class="num">Rp2,79</div><div class="sub">jt · mulai</div></div>
+      <div id="p2-10" class="nb-scrap pin p2"><div class="nb-tape" style="left:74px; top:-14px; transform:rotate(2deg)"></div><div class="lab">BGN</div><div class="num">Rp6,9</div><div class="sub">jt · mulai</div></div>
+      <div id="p3-10" class="nb-scrap pin p3"><div class="nb-tape" style="left:74px; top:-14px; transform:rotate(-2deg)"></div><div class="lab">KKP</div><div class="num red">Rp8</div><div class="sub">jt · mulai</div></div>
+
+      <div class="warn"><i></i><b>!</b></div>
+
+      <svg id="ink-10" class="nb-ink" viewBox="0 0 1080 1920"></svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="scene10-jebakan-sscasn"]');
+      const page = root.querySelector('#page-10');
+      const p1 = root.querySelector('#p1-10');
+      const p2 = root.querySelector('#p2-10');
+      const p3 = root.querySelector('#p3-10');
+      const ink = root.querySelector('#ink-10');
+
+      const ar10 = NB.arrow(250, 1032, 470, 1082, 1.1, 71);
+      ink.innerHTML =
+        '<path class="l1" d="' + ar10.body + '" stroke="#EB2E33" stroke-width="3.5"/>' +
+        '<path class="l1" d="' + ar10.head + '" stroke="#EB2E33" stroke-width="3.5"/>' +
+        '<path class="l2" d="' + NB.loop(694, 900, 148, 132, 73) + '" stroke="#EB2E33" stroke-width="4.5"/>';
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(page, { x: 44, rotate: 0.5, opacity: 1 }, { x: 0, rotate: 0, opacity: 1, duration: 0.38, ease: 'power3.out' }, 0);
+      NB.pop(tl, p1, 0.5, 0.32);
+      NB.pop(tl, p2, 3.15, 0.32);
+      NB.pop(tl, p3, 5.5, 0.34);
+      NB.drawIn(tl, Array.from(ink.querySelectorAll('.l1')), 6.2, 0.5);
+      NB.drawIn(tl, Array.from(ink.querySelectorAll('.l2')), 7.4, 0.7);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene10-jebakan-sscasn'] = tl;
+    })();
+  </script>
+</template>

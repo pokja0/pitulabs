@@ -1,0 +1,129 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: var(--font-display, "Poppins", sans-serif); color: #063459; }
+    .s14-stage { position: absolute; inset: 0; z-index: 1; }
+    .s14-logo-wrap {
+      position: absolute;
+      left: 386px;
+      top: 378px;
+      width: 232px;
+      height: 232px;
+      z-index: 3;
+    }
+    .s14-logo-card {
+      width: 232px;
+      height: 232px;
+      background: #FFFFFF;
+      border: 5px solid #063459;
+      border-radius: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .s14-logo-card img { width: 204px; height: 204px; object-fit: contain; }
+    .s14-title-wrap {
+      position: absolute;
+      left: 124px;
+      top: 624px;
+      width: 756px;
+      z-index: 3;
+      text-align: center;
+    }
+    .s14-title {
+      font-size: 74px;
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: #063459;
+    }
+    .s14-cta-wrap {
+      position: absolute;
+      left: 124px;
+      top: 804px;
+      width: 756px;
+      z-index: 3;
+      text-align: center;
+    }
+    .s14-cta-pill {
+      display: inline-block;
+      background: #FD9E07;
+      color: #063459;
+      border: 5px solid #063459;
+      border-radius: 9999px;
+      padding: 20px 48px;
+      font-size: 46px;
+      font-weight: 900;
+    }
+    .s14-source-wrap {
+      position: absolute;
+      left: 226px;
+      top: 938px;
+      width: 552px;
+      z-index: 3;
+      text-align: center;
+      font-size: 30px;
+      font-weight: 600;
+      color: #4B5A68;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene14-endcard" data-width="1080" data-height="1920">
+    <div id="s14-stage-clip" class="clip s14-stage" data-start="0" data-duration="5.45" data-track-index="0">
+      <svg id="s14-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <g id="s14-floor"></g>
+        <g id="s14-hero"></g>
+      </svg>
+    </div>
+
+    <div id="s14-logo-clip" class="clip s14-logo-wrap" data-start="0" data-duration="5.45" data-track-index="1">
+      <div id="s14-logo-card" class="s14-logo-card">
+        <img src="assets/logo-pitulabs.svg" alt="Pitu Labs" />
+      </div>
+    </div>
+
+    <div id="s14-title-clip" class="clip s14-title-wrap" data-start="0.1" data-duration="5.35" data-track-index="2">
+      <h1 id="s14-title" class="s14-title">CEK DULU.<br />BARU PILIH.</h1>
+    </div>
+
+    <div id="s14-cta-clip" class="clip s14-cta-wrap" data-start="1.2" data-duration="4.25" data-track-index="3">
+      <div id="s14-cta-pill" class="s14-cta-pill">Cek di bio @pitulabs</div>
+    </div>
+
+    <div id="s14-source-clip" class="clip s14-source-wrap" data-start="0.5" data-duration="4.95" data-track-index="4">
+      <span>Data BKN 2024 · Radar CPNS 2026</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DUR = 5.45;
+      const P = window.PituExplainer;
+      P.drawFloorLine(document.getElementById("s14-floor"), 1510, 96, 940);
+
+      const hero = document.getElementById("s14-hero");
+      function renderAt(t) {
+        const wave = Math.sin(t * 7.5) * 18;
+        hero.setAttribute("transform", "translate(502, 1510)");
+        P.updateCharacter(hero, {
+          role: "hero",
+          scale: 1.80,
+          facing: 1,
+          mood: "happy",
+          leftArm: [-18, 12],
+          rightArm: [128 + wave, -26],
+        });
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const driver = { t: 0 };
+      tl.fromTo(driver, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => renderAt(driver.t) }, 0);
+      tl.fromTo("#s14-logo-card", { scale: 0.72, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.38, ease: "back.out(1.4)" }, 0);
+      tl.fromTo("#s14-title", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" }, 0.2);
+      tl.fromTo("#s14-cta-pill", { scale: 0.72, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.34, ease: "back.out(1.5)" }, 1.25);
+
+      renderAt(0);
+      window.__timelines["scene14-endcard"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,138 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: var(--font-display, "Poppins", sans-serif); color: #063459; }
+    .s9-stage { position: absolute; inset: 0; z-index: 1; }
+    .s9-title-wrap { position: absolute; left: 124px; top: 378px; width: 756px; z-index: 3; }
+    .s9-ratio-pill {
+      display: inline-block;
+      background: #063459;
+      color: #FFFFFF;
+      border-radius: 9999px;
+      padding: 10px 28px;
+      font-size: 34px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .s9-title { font-size: 56px; font-weight: 800; line-height: 1.14; letter-spacing: -0.02em; color: #063459; }
+    .s9-card-wrap {
+      position: absolute;
+      left: 124px;
+      top: 576px;
+      width: 756px;
+      z-index: 3;
+      background: #FFFFFF;
+      border: 5px solid #C92A15;
+      border-radius: 22px;
+      padding: 24px 32px;
+    }
+    .s9-card-top { display: flex; justify-content: space-between; align-items: center; }
+    .s9-lbl { font-size: 32px; font-weight: 700; color: #4B5A68; }
+    .s9-med-num {
+      font-size: 118px;
+      font-weight: 900;
+      line-height: 1.0;
+      font-variant-numeric: tabular-nums;
+      color: #C92A15;
+    }
+    .s9-bar-row { margin-top: 16px; }
+    .s9-bar-lbl { font-size: 32px; font-weight: 700; color: #063459; margin-bottom: 8px; }
+    .s9-bar-track { width: 100%; height: 24px; background: #EEF3F7; border-radius: 9999px; overflow: hidden; }
+    .s9-bar-fill { width: 92%; height: 100%; background: #C92A15; border-radius: 9999px; }
+  </style>
+
+  <div id="root" data-composition-id="scene09-median425" data-width="1080" data-height="1920">
+    <div id="s9-stage-clip" class="clip s9-stage" data-start="0" data-duration="6" data-track-index="0">
+      <svg id="s9-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <g id="s9-floor"></g>
+        <g id="s9-door"></g>
+        <g id="s9-crowd"></g>
+        <g id="s9-hero"></g>
+      </svg>
+    </div>
+
+    <div id="s9-title-clip" class="clip s9-title-wrap" data-start="0" data-duration="6" data-track-index="1">
+      <div class="s9-ratio-pill">RASIO 1 : 12,29</div>
+      <h1 class="s9-title">MEDIAN PEMENANG: 425</h1>
+    </div>
+
+    <div id="s9-card-clip" class="clip s9-card-wrap" data-start="0.3" data-duration="5.7" data-track-index="2">
+      <div class="s9-card-top">
+        <div>
+          <div class="s9-lbl">NILAI TENGAH KEMENPERIN</div>
+          <div id="s9-num" class="s9-med-num">425</div>
+        </div>
+        <img src="assets/logos/logo-kemenperin.png" alt="Kemenperin" style="width:116px;height:116px;object-fit:contain;" />
+      </div>
+      <div class="s9-bar-row">
+        <div class="s9-bar-lbl">258 pelamar berebut 21 kursi</div>
+        <div class="s9-bar-track"><div id="s9-bar-fill" class="s9-bar-fill"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DUR = 6.0;
+      const P = window.PituExplainer;
+      P.drawFloorLine(document.getElementById("s9-floor"), 1510, 96, 940);
+      P.drawDoor(document.getElementById("s9-door"), {
+        x: 795,
+        floorY: 1510,
+        width: 195,
+        height: 425,
+        openRatio: 0.05,
+        accentColor: "#C92A15",
+        innerColor: "#FEE2E2",
+        locked: true,
+      });
+
+      const crowdGroup = document.getElementById("s9-crowd");
+      const crowdXs = [700, 646, 592, 538, 484, 430, 376, 322];
+      const crowdNodes = crowdXs.map((x, idx) => {
+        const g = P.el("g", {}, crowdGroup);
+        return { g, baseX: x };
+      });
+      const hero = document.getElementById("s9-hero");
+
+      function renderAt(t) {
+        const squeeze = Math.min(1, Math.max(0, (t - 0.8) / 3.8));
+        crowdNodes.forEach(({ g, baseX }, idx) => {
+          const x = baseX - squeeze * (idx >= 5 ? 34 : 12);
+          g.setAttribute("transform", `translate(${x.toFixed(1)}, 1510)`);
+          P.updateCharacter(g, {
+            role: "crowd",
+            scale: 1.52,
+            facing: 1,
+            mood: "stressed",
+            leanDeg: 6,
+            leftArm: [-10, 16],
+            rightArm: [32, 16],
+          });
+        });
+
+        // Protagonist squeezed backward to left side
+        const hx = 240 - squeeze * 65;
+        hero.setAttribute("transform", `translate(${hx.toFixed(1)}, 1510)`);
+        P.updateCharacter(hero, {
+          role: "hero",
+          scale: 1.66,
+          facing: 1,
+          mood: "stressed",
+          slump: squeeze * 0.4,
+          leanDeg: -10 * squeeze,
+          leftArm: [-36, -24],
+          rightArm: [52, -32],
+        });
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const driver = { t: 0 };
+      tl.fromTo(driver, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => renderAt(driver.t) }, 0);
+      tl.fromTo("#s9-card-clip", { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.35)" }, 0.35);
+      tl.fromTo("#s9-bar-fill", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.95, ease: "power3.out" }, 0.7);
+
+      renderAt(0);
+      window.__timelines["scene09-median425"] = tl;
+    })();
+  </script>
+</template>

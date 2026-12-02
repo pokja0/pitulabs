@@ -1,0 +1,195 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-display, "Poppins", sans-serif);
+      color: var(--color-ink, #063459);
+    }
+    .s1-stage { position: absolute; inset: 0; z-index: 1; }
+    .s1-title-wrap {
+      position: absolute;
+      left: 192px;
+      top: 300px;
+      width: 696px;
+      z-index: 3;
+      text-align: center;
+    }
+    .s1-title {
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #063459;
+    }
+    .s1-red { color: #C92A15; }
+    .s1-callout-wrap {
+      position: absolute;
+      left: 145px;
+      top: 1095px;
+      width: 390px;
+      z-index: 4;
+      text-align: center;
+    }
+    .s1-callout {
+      display: inline-block;
+      background: #FFF4E0;
+      border: 4px solid #063459;
+      box-shadow: 0 6px 0 rgba(6, 52, 89, 0.2);
+      border-radius: 16px;
+      padding: 12px 22px;
+      font-size: 32px;
+      font-weight: 800;
+      color: #063459;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene01-hook" data-width="1080" data-height="1920">
+    <div id="s1-stage-clip" class="clip s1-stage" data-start="0" data-duration="5.8" data-track-index="0">
+      <svg id="s1-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <g id="s1-bg"></g>
+
+        <!-- Tall floor-grounded Neraca pedestal (540,795 -> 540,1580) -->
+        <ellipse cx="540" cy="1580" rx="110" ry="14" fill="rgba(6,52,89,0.16)" data-layout-ignore="true" />
+        <polygon points="540,795 456,1580 624,1580" fill="#FAFAF8" stroke="#063459" stroke-width="6" stroke-linejoin="round" />
+        <rect x="424" y="1555" width="232" height="25" rx="8" fill="#063459" data-layout-ignore="true" />
+        <circle cx="540" cy="785" r="16" fill="#FD9E07" stroke="#063459" stroke-width="5" />
+
+        <!-- Upper badges above pans -->
+        <g id="s1-left-badge">
+          <rect x="242" y="485" width="176" height="62" rx="12" fill="#EEF3F7" stroke="#063459" stroke-width="4" />
+          <text x="330" y="528" text-anchor="middle" font-family="Poppins, sans-serif" font-size="36" font-weight="800" fill="#063459">2 TUA</text>
+        </g>
+        <g id="s1-right-badge">
+          <rect x="652" y="485" width="196" height="62" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="4" />
+          <text x="750" y="528" text-anchor="middle" font-family="Poppins, sans-serif" font-size="36" font-weight="800" fill="#1D4ED8">2 ANAK</text>
+        </g>
+
+        <!-- Pivoting Beam centered at (540,785) -->
+        <g id="s1-beam-group">
+          <line x1="305" y1="785" x2="775" y2="785" stroke="#063459" stroke-width="9" stroke-linecap="round" />
+          <circle cx="330" cy="785" r="9" fill="#063459" />
+          <circle cx="750" cy="785" r="9" fill="#063459" />
+        </g>
+
+        <!-- Left Pan -->
+        <g id="s1-pan-left">
+          <line x1="0" y1="0" x2="-74" y2="118" stroke="#063459" stroke-width="4" />
+          <line x1="0" y1="0" x2="74" y2="118" stroke="#063459" stroke-width="4" />
+          <path d="M -102 118 L 102 118 Q 84 150 0 150 Q -84 150 -102 118 Z" fill="#EEF3F7" stroke="#063459" stroke-width="5" />
+          <g id="s1-p1" transform="translate(-38, 118)"></g>
+          <g id="s1-p2" transform="translate(38, 118)"></g>
+        </g>
+
+        <!-- Right Pan -->
+        <g id="s1-pan-right">
+          <line x1="0" y1="0" x2="-74" y2="118" stroke="#063459" stroke-width="4" />
+          <line x1="0" y1="0" x2="74" y2="118" stroke="#063459" stroke-width="4" />
+          <path d="M -102 118 L 102 118 Q 84 150 0 150 Q -84 150 -102 118 Z" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="5" />
+          <g id="s1-c1" transform="translate(-36, 118)"></g>
+          <g id="s1-c2" transform="translate(36, 118)"></g>
+        </g>
+
+        <!-- Red Shrinking Arrow cleanly above panRight -->
+        <g id="s1-shrink-group" opacity="0">
+          <path d="M 635 568 L 700 568 L 736 614 L 792 614 L 792 592 L 845 636 L 792 680 L 792 658 L 710 658 L 668 605 L 635 605 Z" fill="#C92A15" stroke="#063459" stroke-width="3.5" stroke-linejoin="round" />
+          <rect x="650" y="685" width="194" height="48" rx="10" fill="#FEE2E2" stroke="#C92A15" stroke-width="3.5" />
+          <text x="747" y="720" text-anchor="middle" font-family="Poppins, sans-serif" font-size="31" font-weight="800" fill="#C92A15">MENYUSUT</text>
+        </g>
+
+        <!-- GIANT 2.35x KAR1 Budi (~515px tall!) grounded on floor y=1580 under right pan -->
+        <g id="s1-budi" transform="translate(715, 1580)"></g>
+      </svg>
+    </div>
+
+    <div id="s1-title-clip" class="clip s1-title-wrap" data-start="0" data-duration="5.8" data-track-index="1">
+      <h1 id="s1-title" class="s1-title" data-var-text="s1-headline">2 Orang Tua, 2 Anak.<br/><span class="s1-red">Kok Menyusut?</span></h1>
+    </div>
+
+    <div id="s1-callout-clip" class="clip s1-callout-wrap" data-start="3.55" data-duration="2.25" data-track-index="2">
+      <p id="s1-callout" class="s1-callout">2 = 2 belum tentu impas</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DUR = 5.8;
+      const Rig = window.StickmanRig;
+      document.getElementById("s1-bg").innerHTML = Rig.drawRoomBackdrop(document.getElementById("s1-svg"));
+
+      const beam = document.getElementById("s1-beam-group");
+      const panL = document.getElementById("s1-pan-left");
+      const panR = document.getElementById("s1-pan-right");
+      const p1 = document.getElementById("s1-p1");
+      const p2 = document.getElementById("s1-p2");
+      const c1 = document.getElementById("s1-c1");
+      const c2 = document.getElementById("s1-c2");
+      const budi = document.getElementById("s1-budi");
+
+      function renderAt(t) {
+        let angleDeg = -8.5;
+        let mood = "curious";
+        let ls = 28, le = 35, rs = 138, re = -12, lean = -6, sy = 1, stride = 0, hopY = 0;
+
+        if (t >= 0.6 && t < 2.2) {
+          const p = Rig.easeOutCubic((t - 0.6) / 1.4);
+          angleDeg = -8.5 + 6.5 * p;
+          mood = "effort";
+          ls = 142; le = 10; rs = 152; re = -8; lean = -10; sy = 0.96; stride = 0.35;
+          hopY = -8 * p;
+        } else if (t >= 2.2 && t < 3.5) {
+          const p = Rig.easeInOut((t - 2.2) / 1.3);
+          angleDeg = -2.0 - 8.0 * p;
+          mood = "curious";
+          ls = 45; le = 65; rs = 110; re = -45; lean = 4; sy = 1;
+        } else if (t >= 3.5) {
+          const p = Rig.easeOutCubic((t - 3.5) / 0.55);
+          const wobble = Math.sin((t - 3.5) * 14) * Math.max(0, 1 - (t - 3.5) / 1.2) * 3.5;
+          angleDeg = -10.0 + wobble;
+          mood = "panicked";
+          ls = 108; le = 42; rs = 108; re = -42; lean = 8;
+          hopY = Math.sin(p * Math.PI) * -18;
+          sy = p < 0.25 ? 0.93 : 1.03 - 0.03 * p;
+        }
+
+        const rad = (angleDeg * Math.PI) / 180;
+        const px = 540, py = 785, arm = 210;
+        beam.setAttribute("transform", `rotate(${angleDeg.toFixed(2)} ${px} ${py})`);
+        panL.setAttribute("transform", `translate(${(px - arm * Math.cos(rad)).toFixed(2)}, ${(py - arm * Math.sin(rad)).toFixed(2)})`);
+        panR.setAttribute("transform", `translate(${(px + arm * Math.cos(rad)).toFixed(2)}, ${(py + arm * Math.sin(rad)).toFixed(2)})`);
+        budi.setAttribute("transform", `translate(715, ${(1580 + hopY).toFixed(1)})`);
+
+        Rig.updateMiniFigure(p1, t, { seedBase: 11, stroke: "#063459", scale: 1.08 });
+        Rig.updateMiniFigure(p2, t, { seedBase: 22, stroke: "#063459", scale: 1.08 });
+        Rig.updateMiniFigure(c1, t, { seedBase: 33, stroke: "#1D4ED8", fillHead: "#EFF6FF", scale: 1.0 });
+        Rig.updateMiniFigure(c2, t, { seedBase: 44, stroke: "#1D4ED8", fillHead: "#EFF6FF", scale: 1.0 });
+
+        Rig.updateStickman(budi, t, {
+          seedBase: 101,
+          role: "budi",
+          mood: mood,
+          facing: -1,
+          leftShoulderDeg: ls,
+          leftElbowDeg: le,
+          rightShoulderDeg: rs,
+          rightElbowDeg: re,
+          leanDeg: lean,
+          squashY: sy,
+          stride: stride,
+          scale: 2.35,
+          strokeWidth: 3.6,
+        });
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const driver = { t: 0 };
+      tl.fromTo(driver, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => renderAt(driver.t) }, 0);
+      tl.fromTo("#s1-title", { opacity: 0.9, y: 0 }, { opacity: 1, y: 0, duration: 0.25, ease: "power4.out" }, 0);
+      tl.fromTo("#s1-shrink-group", { opacity: 0, scale: 0.5, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.6)" }, 3.65);
+      tl.fromTo("#s1-callout", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.28, ease: "power4.out" }, 3.6);
+
+      renderAt(0);
+      window.__timelines["scene01-hook"] = tl;
+    })();
+  </script>
+</template>

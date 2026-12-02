@@ -1,0 +1,76 @@
+<template>
+  <style>
+    @import url('assets/b1-theme.css');
+    @import url('assets/b1-notebook.css');
+    #root { position: absolute; inset: 0; }
+
+    .hdr { position: absolute; left: 120px; top: 356px; width: 850px; }
+    .hdr .nb-title { margin-top: 14px; font-size: 58px; }
+
+    .tukin { position: absolute; left: 112px; top: 720px; width: 392px; padding: 30px 26px 26px; transform: rotate(-2deg); }
+    .tukin .word { font-family: var(--font-display); font-weight: 400; font-size: 94px; line-height: .96; color: var(--navy); }
+    .tukin .sub { font: 700 28px var(--font-sans); color: var(--slate); margin-top: 10px; }
+
+    .book { position: absolute; left: 532px; top: 812px; width: 238px; height: 236px; padding: 20px; }
+    .book .lbl { font: 800 28px var(--font-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--slate); }
+    .book .ttl { font-family: var(--font-display); font-weight: 700; font-size: 25px; color: var(--ink); margin-top: 6px; }
+
+    .lock { position: absolute; right: 26px; bottom: 26px; width: 72px; height: 64px; }
+    .lock .body { position: absolute; left: 0; bottom: 0; width: 72px; height: 44px; border: 3.5px solid var(--red); border-radius: 8px; background: #fff; }
+    .lock .shackle { position: absolute; left: 15px; top: 2px; width: 42px; height: 34px; border: 3.5px solid var(--red); border-bottom: none; border-radius: 22px 22px 0 0; }
+    .lock .key { position: absolute; left: 32px; bottom: 14px; width: 8px; height: 14px; background: var(--red); border-radius: 3px; }
+  </style>
+
+  <div id="root" class="b1-scene" data-composition-id="scene07-tukin-perpres" data-width="1080" data-height="1920">
+    <div id="page-07" class="nb-page">
+      <div class="hdr">
+        <div id="kicker-07" class="nb-kicker red">Pembeda utama</div>
+        <h1 id="headline-07" class="nb-title">Bukan golongan.<br /><span class="nb-ul">Tukin</span> yang menentukan.</h1>
+      </div>
+
+      <div id="tukin-07" class="nb-scrap tukin">
+        <div class="nb-tape" style="left:146px; top:-15px"></div>
+        <div class="word">TUKIN</div>
+        <div class="sub">Tunjangan Kinerja bulanan</div>
+      </div>
+
+      <div id="book-07" class="nb-scrap book">
+        <div class="nb-tape" style="left:110px; top:-14px; transform:rotate(2deg)"></div>
+        <div class="lbl">Dikunci</div>
+        <div class="ttl">Perpres<br />masing-masing</div>
+        <div class="lock"><i class="shackle"></i><i class="body"></i><i class="key"></i></div>
+      </div>
+
+      <svg id="ink-07" class="nb-ink" viewBox="0 0 1080 1920"></svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="scene07-tukin-perpres"]');
+      const page = root.querySelector('#page-07');
+      const kicker = root.querySelector('#kicker-07');
+      const headline = root.querySelector('#headline-07');
+      const tukin = root.querySelector('#tukin-07');
+      const book = root.querySelector('#book-07');
+      const ink = root.querySelector('#ink-07');
+
+      const ar = NB.arrow(509, 820, 526, 863, 0.45, 41);
+      ink.innerHTML =
+        '<path class="l1" d="' + ar.body + '" stroke="#0F172A" stroke-width="3.5"/>' +
+        '<path class="l1" d="' + ar.head + '" stroke="#0F172A" stroke-width="3.5"/>' +
+        '<path class="l2" d="' + NB.loop(705, 993, 51, 43, 43) + '" stroke="#EB2E33" stroke-width="4.5"/>';
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(page, { x: 44, rotate: 0.5, opacity: 1 }, { x: 0, rotate: 0, opacity: 1, duration: 0.38, ease: 'power3.out' }, 0);
+      NB.pop(tl, tukin, 0.6, 0.36);
+      NB.pop(tl, book, 2.9, 0.34);
+      NB.drawIn(tl, Array.from(ink.querySelectorAll('.l1')), 2.3, 0.45);
+      NB.drawIn(tl, Array.from(ink.querySelectorAll('.l2')), 4.5, 0.6);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene07-tukin-perpres'] = tl;
+    })();
+  </script>
+</template>

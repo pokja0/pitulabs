@@ -1,0 +1,111 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: var(--font-display, "Poppins", sans-serif); color: #063459; }
+    .s6-stage { position: absolute; inset: 0; z-index: 1; }
+    .s6-title-wrap { position: absolute; left: 124px; top: 378px; width: 756px; z-index: 3; }
+    .s6-title { font-size: 68px; font-weight: 800; line-height: 1.14; letter-spacing: -0.02em; color: #063459; }
+    .s6-hl-wrap { position: relative; display: inline-block; padding: 0 10px; }
+    .s6-hl-bar { position: absolute; left: 0; right: 0; bottom: 7px; height: 28px; background: #FD9E07; border-radius: 5px; z-index: -1; }
+    .s6-sub { margin-top: 14px; font-size: 36px; font-weight: 600; color: #4B5A68; }
+    .s6-card-wrap {
+      position: absolute;
+      left: 232px;
+      top: 594px;
+      width: 540px;
+      z-index: 3;
+    }
+    .s6-card {
+      background: #FFFFFF;
+      border: 5px solid #15803D;
+      border-radius: 24px;
+      padding: 28px 34px;
+      text-align: center;
+    }
+    .s6-badge {
+      display: inline-block;
+      background: #15803D;
+      color: #FFFFFF;
+      border-radius: 9999px;
+      padding: 10px 30px;
+      font-size: 36px;
+      font-weight: 800;
+    }
+    .s6-score {
+      margin-top: 10px;
+      font-size: 124px;
+      font-weight: 900;
+      line-height: 1.0;
+      font-variant-numeric: tabular-nums;
+      color: #063459;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene06-skor336" data-width="1080" data-height="1920">
+    <div id="s6-stage-clip" class="clip s6-stage" data-start="0" data-duration="3.1" data-track-index="0">
+      <svg id="s6-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <g id="s6-floor"></g>
+        <g id="s6-door"></g>
+        <g id="s6-hero"></g>
+      </svg>
+    </div>
+
+    <div id="s6-title-clip" class="clip s6-title-wrap" data-start="0" data-duration="3.1" data-track-index="1">
+      <h1 class="s6-title">
+        LOLOS TERENDAH:
+        <span class="s6-hl-wrap"><span id="s6-hl-bar" class="s6-hl-bar"></span>336</span>
+      </h1>
+      <p class="s6-sub">Kejaksaan Agung · S-1 Akuntansi</p>
+    </div>
+
+    <div id="s6-card-clip" class="clip s6-card-wrap" data-start="0.3" data-duration="2.8" data-track-index="2">
+      <div id="s6-card" class="s6-card">
+        <div id="s6-badge" class="s6-badge">&#10003; BISA LOLOS</div>
+        <div id="s6-score" class="s6-score">336</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DUR = 3.1;
+      const P = window.PituExplainer;
+      P.drawFloorLine(document.getElementById("s6-floor"), 1510, 96, 940);
+      P.drawDoor(document.getElementById("s6-door"), {
+        x: 275,
+        floorY: 1510,
+        width: 275,
+        height: 440,
+        openRatio: 1,
+        accentColor: "#15803D",
+        innerColor: "#DCFCE7",
+      });
+
+      const hero = document.getElementById("s6-hero");
+      function renderAt(t) {
+        const walkP = Math.min(1, Math.max(0, (t - 0.9) / 1.8));
+        const x = 620 - walkP * 320;
+        hero.setAttribute("transform", `translate(${x.toFixed(1)}, 1510)`);
+        P.updateCharacter(hero, {
+          role: "hero",
+          scale: 1.72,
+          facing: -1,
+          mood: "happy",
+          walkPhase: t > 0.9 && t < 2.7 ? (t - 0.9) * 6.2 : null,
+          leftArm: [-15, 10],
+          rightArm: [34, 24],
+          scarfWave: t > 0.9 && t < 2.7 ? Math.sin(t * 6) * 3.5 : 0,
+        });
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const driver = { t: 0 };
+      tl.fromTo(driver, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => renderAt(driver.t) }, 0);
+      tl.fromTo("#s6-hl-bar", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.32, ease: "power3.out" }, 0.25);
+      tl.fromTo("#s6-card", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: "back.out(1.4)" }, 0.7);
+      tl.fromTo("#s6-badge", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.26, ease: "back.out(1.4)" }, 1.1);
+
+      renderAt(0);
+      window.__timelines["scene06-skor336"] = tl;
+    })();
+  </script>
+</template>

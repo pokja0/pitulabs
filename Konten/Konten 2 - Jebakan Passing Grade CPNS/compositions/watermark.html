@@ -1,0 +1,71 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .wm-clip {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .pitulabs-watermark {
+      position: absolute;
+      left: 124px;
+      top: 196px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 20px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 3px solid rgba(6, 52, 89, 0.28);
+      opacity: 0;
+    }
+    .pitulabs-watermark img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+    .pitulabs-watermark span {
+      font-family: var(--font-display, "Poppins", sans-serif);
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #063459;
+    }
+  </style>
+
+  <div id="root" data-composition-id="watermark" data-width="1080" data-height="1920">
+    <div id="wm-badge-clip" class="clip wm-clip" data-start="0" data-duration="66.5" data-track-index="0" data-layout-ignore="true" data-layout-allow-safe-zone>
+      <div id="wm-inner" class="pitulabs-watermark">
+        <img src="assets/icon-7node.png" alt="Pitu Labs" />
+        <span>@pitulabs</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#wm-inner", { opacity: 0, y: -8 }, 0);
+
+      // Awal (Scene 1: 0.12s - 4.15s)
+      tl.to("#wm-inner", { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.12);
+      tl.to("#wm-inner", { opacity: 0, y: -8, duration: 0.3, ease: "power2.in" }, 3.85);
+
+      // Tengah (Scene 8: 32.22s - 36.32s)
+      tl.to("#wm-inner", { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 32.22);
+      tl.to("#wm-inner", { opacity: 0, y: -8, duration: 0.3, ease: "power2.in" }, 36.02);
+
+      // Akhir (Scene 14: 61.18s - 66.33s)
+      tl.to("#wm-inner", { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 61.18);
+      tl.to("#wm-inner", { opacity: 0, y: -8, duration: 0.35, ease: "power2.in" }, 65.98);
+
+      tl.set({}, {}, 66.5);
+      window.__timelines["watermark"] = tl;
+    })();
+  </script>
+</template>

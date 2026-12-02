@@ -1,0 +1,146 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-display, "Poppins", sans-serif);
+      color: var(--color-ink, #063459);
+    }
+    .s10-stage { position: absolute; inset: 0; z-index: 1; }
+    .s10-title-wrap {
+      position: absolute;
+      left: 192px;
+      top: 300px;
+      width: 696px;
+      z-index: 3;
+      text-align: center;
+    }
+    .s10-title {
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #063459;
+    }
+    .s10-callout-wrap {
+      position: absolute;
+      left: 300px;
+      top: 905px;
+      width: 480px;
+      z-index: 3;
+      text-align: center;
+    }
+    .s10-callout {
+      display: inline-block;
+      background: #063459;
+      color: #FD9E07;
+      border-radius: 16px;
+      padding: 12px 26px;
+      font-size: 32px;
+      font-weight: 800;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene10-piramida" data-width="1080" data-height="1920">
+    <div id="s10-stage-clip" class="clip s10-stage" data-start="0" data-duration="3.8" data-track-index="0">
+      <svg id="s10-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <g id="s10-bg"></g>
+
+        <!-- Central pedestal supporting pyramid tiers down to floor y=1580 -->
+        <rect x="526" y="789" width="28" height="791" fill="#E2E9F2" stroke="#063459" stroke-width="4" />
+        <rect x="485" y="789" width="110" height="18" rx="6" fill="#063459" />
+        <rect x="465" y="1560" width="150" height="20" rx="8" fill="#063459" />
+
+        <!-- 3-Tier Demographic Stack centered at x=540, all y <= 810 < 840 -->
+        <g id="s10-pyramid">
+          <rect id="s10-tier-lansia" x="405" y="425" width="270" height="108" rx="18" fill="#FD9E07" stroke="#063459" stroke-width="4.5" />
+          <text x="540" y="491" text-anchor="middle" font-family="Poppins, sans-serif" font-size="36" font-weight="800" fill="#063459">LANSIA</text>
+
+          <rect id="s10-tier-kerja" x="340" y="553" width="400" height="108" rx="18" fill="#EEF3F7" stroke="#063459" stroke-width="4.5" />
+          <text x="540" y="619" text-anchor="middle" font-family="Poppins, sans-serif" font-size="36" font-weight="800" fill="#063459">USIA KERJA</text>
+
+          <rect id="s10-tier-anak" x="260" y="681" width="560" height="108" rx="18" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="4.5" />
+          <text x="540" y="747" text-anchor="middle" font-family="Poppins, sans-serif" font-size="36" font-weight="800" fill="#1D4ED8">ANAK</text>
+        </g>
+
+        <!-- Giant 2.3x characters grounded symmetrically on floor y=1580 -->
+        <g id="s10-budi" transform="translate(345, 1580)"></g>
+        <g id="s10-skeptis" transform="translate(735, 1580)"></g>
+      </svg>
+    </div>
+
+    <div id="s10-title-clip" class="clip s10-title-wrap" data-start="0" data-duration="3.8" data-track-index="1">
+      <h1 id="s10-title" class="s10-title" data-var-text="s10-headline">Belum Habis Besok</h1>
+    </div>
+
+    <div id="s10-callout-clip" class="clip s10-callout-wrap" data-start="1.4" data-duration="2.4" data-track-index="2">
+      <p id="s10-callout" class="s10-callout">Piramida Mulai Terbalik</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DUR = 3.8;
+      const Rig = window.StickmanRig;
+      document.getElementById("s10-bg").innerHTML = Rig.drawRoomBackdrop(document.getElementById("s10-svg"));
+
+      const pyr = document.getElementById("s10-pyramid");
+      const rLansia = document.getElementById("s10-tier-lansia");
+      const rKerja = document.getElementById("s10-tier-kerja");
+      const rAnak = document.getElementById("s10-tier-anak");
+      const budi = document.getElementById("s10-budi");
+      const skeptis = document.getElementById("s10-skeptis");
+
+      function renderAt(t) {
+        const p = Rig.easeInOut((t - 1.1) / 1.15);
+        const wL = Rig.lerp(270, 560, p);
+        const wK = Rig.lerp(400, 370, p);
+        const wA = Rig.lerp(560, 240, p);
+
+        rLansia.setAttribute("x", (540 - wL / 2).toFixed(1));
+        rLansia.setAttribute("width", wL.toFixed(1));
+        rKerja.setAttribute("x", (540 - wK / 2).toFixed(1));
+        rKerja.setAttribute("width", wK.toFixed(1));
+        rAnak.setAttribute("x", (540 - wA / 2).toFixed(1));
+        rAnak.setAttribute("width", wA.toFixed(1));
+
+        const tilt = p * 5.2;
+        pyr.setAttribute("transform", `rotate(${tilt.toFixed(2)} 540 789)`);
+
+        const brace = p > 0.25;
+        Rig.updateStickman(budi, t, {
+          seedBase: 101,
+          role: "budi",
+          mood: brace ? "worried" : "reflective",
+          facing: 1,
+          leftShoulderDeg: brace ? 140 : 28,
+          rightShoulderDeg: brace ? 145 : 32,
+          leanDeg: brace ? -6 : 0,
+          scale: 2.3,
+          strokeWidth: 3.6,
+        });
+
+        Rig.updateStickman(skeptis, t, {
+          seedBase: 202,
+          role: "skeptis",
+          mood: brace ? "shocked" : "curious",
+          facing: -1,
+          leftShoulderDeg: brace ? 140 : 25,
+          rightShoulderDeg: brace ? 142 : 25,
+          leanDeg: brace ? 6 : 0,
+          scale: 2.3,
+          strokeWidth: 3.6,
+        });
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const driver = { t: 0 };
+      tl.fromTo(driver, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => renderAt(driver.t) }, 0);
+      tl.fromTo("#s10-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0);
+      tl.fromTo("#s10-callout", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power4.out" }, 1.45);
+
+      renderAt(0);
+      window.__timelines["scene10-piramida"] = tl;
+    })();
+  </script>
+</template>

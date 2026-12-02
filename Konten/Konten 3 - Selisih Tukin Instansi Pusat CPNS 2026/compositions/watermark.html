@@ -1,0 +1,73 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+      background: transparent;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    #watermark-badge {
+      position: absolute;
+      left: 124px;
+      top: 196px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 18px 8px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2.5px solid #0F172A;
+      opacity: 0;
+    }
+
+    #watermark-badge img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      display: block;
+    }
+
+    #watermark-badge span {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.01em;
+      line-height: 1;
+    }
+  </style>
+
+  <div id="root" data-composition-id="watermark" data-width="1080" data-height="1920">
+    <div id="watermark-badge" data-layout-allow-safe-zone>
+      <img src="assets/icon-7node.png" alt="Pitu Labs" />
+      <span data-layout-allow-safe-zone>@pitulabs</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="watermark"]') || document;
+      const badge = root.querySelector('#watermark-badge');
+      const tl = gsap.timeline({ paused: true });
+
+      // Total duration: 156.50s — fade in/out cleanly ONLY in early, middle, and end.
+      tl.set(badge, { opacity: 0, y: 8 }, 0)
+        // Early (Scene 01: 0.15s - 6.75s)
+        .fromTo(badge, { opacity: 0, y: 8 }, { opacity: 0.95, y: 0, duration: 0.35, ease: 'power2.out' }, 0.15)
+        .to(badge, { opacity: 0, y: -4, duration: 0.35, ease: 'power2.in' }, 6.40)
+        // Middle (Scene 10 start: 73.50s - 79.10s)
+        .fromTo(badge, { opacity: 0, y: 8 }, { opacity: 0.95, y: 0, duration: 0.35, ease: 'power2.out' }, 73.50)
+        .to(badge, { opacity: 0, y: -4, duration: 0.35, ease: 'power2.in' }, 78.75)
+        // End (Scene 17-18: 136.35s - 156.40s)
+        .fromTo(badge, { opacity: 0, y: 8 }, { opacity: 0.95, y: 0, duration: 0.35, ease: 'power2.out' }, 136.35)
+        .to(badge, { opacity: 0, y: -4, duration: 0.30, ease: 'power2.in' }, 156.10);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['watermark'] = tl;
+    })();
+  </script>
+</template>

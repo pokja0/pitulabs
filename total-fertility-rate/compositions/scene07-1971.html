@@ -1,0 +1,157 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-display, "Poppins", sans-serif);
+      color: var(--color-ink, #063459);
+    }
+    .s7-stage { position: absolute; inset: 0; z-index: 1; }
+    .s7-title-wrap {
+      position: absolute;
+      left: 192px;
+      top: 300px;
+      width: 696px;
+      z-index: 3;
+      text-align: center;
+    }
+    .s7-title {
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #063459;
+    }
+    .s7-callout-wrap {
+      position: absolute;
+      left: 300px;
+      top: 1085px;
+      width: 480px;
+      z-index: 3;
+      text-align: center;
+    }
+    .s7-callout {
+      display: inline-block;
+      background: #EEF3F7;
+      border: 3.5px solid #063459;
+      color: #063459;
+      border-radius: 16px;
+      padding: 12px 26px;
+      font-size: 32px;
+      font-weight: 800;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene07-1971" data-width="1080" data-height="1920">
+    <div id="s7-stage-clip" class="clip s7-stage" data-start="0" data-duration="5.2" data-track-index="0">
+      <svg id="s7-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <g id="s7-bg"></g>
+        <g id="s7-legs"></g>
+
+        <!-- Full-height Vertical TFR Axis (0..6) grounded at studio floor y=1580 -->
+        <line x1="245" y1="475" x2="245" y2="1580" stroke="#063459" stroke-width="5.5" stroke-linecap="round" />
+        <line x1="232" y1="630" x2="258" y2="630" stroke="#063459" stroke-width="4" />
+        <line x1="232" y1="910" x2="258" y2="910" stroke="#063459" stroke-width="4" />
+
+        <!-- Y-Axis tick labels inside horizontal safe margin (>=120) and vertical safe zone -->
+        <text x="224" y="642" text-anchor="end" font-family="Poppins, sans-serif" font-size="32" font-weight="800" fill="#4B5A68">6</text>
+        <text x="224" y="922" text-anchor="end" font-family="Poppins, sans-serif" font-size="32" font-weight="800" fill="#4B5A68">4</text>
+        <text x="224" y="1207" text-anchor="end" font-family="Poppins, sans-serif" font-size="32" font-weight="800" fill="#C92A15">2,1</text>
+
+        <!-- Dashed 2,1 line across chart inside <=780 -->
+        <line x1="245" y1="1195" x2="775" y2="1195" stroke="#C92A15" stroke-width="4.5" stroke-dasharray="12 10" />
+
+        <!-- Towering Cobalt mountain column rising all the way from floor y=1580 up to 5.61 (y=685) -->
+        <path id="s7-bar" d="M 285 1580 L 285 1580 L 475 1580 L 475 1580 Z" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="5" stroke-linejoin="round" />
+
+        <!-- Floor scale plinth uniting column & showcase easel on floor y=1580 -->
+        <rect x="235" y="1564" width="540" height="16" rx="6" fill="#063459" />
+
+        <!-- Right-side 6-child comparison card anchored cleanly via easel legs to y=1580 -->
+        <rect x="530" y="745" width="248" height="278" rx="22" fill="#FAFAF8" stroke="#063459" stroke-width="4.5" />
+        <g id="s7-stack"></g>
+
+        <!-- Giant 5,61 Amber badge cleanly above y=840 (x:545..850 < 888) -->
+        <g id="s7-badge-561" opacity="0">
+          <rect x="545" y="475" width="305" height="142" rx="22" fill="#FD9E07" stroke="#063459" stroke-width="4.5" />
+          <text x="698" y="566" text-anchor="middle" font-family="Poppins, sans-serif" font-size="78" font-weight="900" fill="#063459">5,61</text>
+          <text x="698" y="662" text-anchor="middle" font-family="Poppins, sans-serif" font-size="34" font-weight="800" fill="#063459">BPS SP1971</text>
+        </g>
+
+        <!-- KAR1 Budi climbing/standing atop the 5,61 column with Amber flag -->
+        <g id="s7-budi" transform="translate(380, 1580)"></g>
+      </svg>
+    </div>
+
+    <div id="s7-title-clip" class="clip s7-title-wrap" data-start="0" data-duration="5.2" data-track-index="1">
+      <h1 id="s7-title" class="s7-title" data-var-text="s7-headline">Indonesia Tahun 1971</h1>
+    </div>
+
+    <div id="s7-callout-clip" class="clip s7-callout-wrap" data-start="0.4" data-duration="4.8" data-track-index="2">
+      <p id="s7-callout" class="s7-callout">Hampir 6 anak per ibu</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DUR = 5.2;
+      const Rig = window.StickmanRig;
+      document.getElementById("s7-bg").innerHTML = Rig.drawRoomBackdrop(document.getElementById("s7-svg"));
+      document.getElementById("s7-legs").innerHTML = Rig.drawStandLegs(575, 735, 1023, 1580);
+
+      const bar = document.getElementById("s7-bar");
+      const budi = document.getElementById("s7-budi");
+      const stack = document.getElementById("s7-stack");
+
+      const svgNS = "http://www.w3.org/2000/svg";
+      const stackKids = [];
+      for (let i = 0; i < 6; i++) {
+        const g = document.createElementNS(svgNS, "g");
+        g.setAttribute("transform", `translate(${580 + (i % 3) * 74}, ${i < 3 ? 855 : 968})`);
+        stack.appendChild(g);
+        stackKids.push(g);
+      }
+
+      function renderAt(t) {
+        const riseP = Rig.easeOutCubic((t - 0.15) / 2.3);
+        const topY = Rig.lerp(1580, 685, riseP);
+        bar.setAttribute("d", `M 285 1580 L 285 ${topY.toFixed(1)} L 475 ${topY.toFixed(1)} L 475 1580 Z`);
+
+        budi.setAttribute("transform", `translate(380, ${topY.toFixed(1)})`);
+        Rig.updateStickman(budi, t, {
+          seedBase: 101,
+          role: "budi",
+          mood: riseP > 0.7 ? "awe" : "effort",
+          facing: 1,
+          leftShoulderDeg: 25,
+          rightShoulderDeg: 118,
+          rightElbowDeg: -10,
+          prop: "flag",
+          scale: 1.08,
+          strokeWidth: 3.6,
+        });
+
+        for (let i = 0; i < 6; i++) {
+          const kp = Rig.easeOutCubic((t - 2.35 - i * 0.12) / 0.3);
+          Rig.updateMiniFigure(stackKids[i], t, {
+            seedBase: 700 + i,
+            stroke: "#1D4ED8",
+            fillHead: "#EFF6FF",
+            scale: 0.92 * (0.2 + 0.8 * kp),
+            opacity: kp,
+          });
+        }
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const driver = { t: 0 };
+      tl.fromTo(driver, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => renderAt(driver.t) }, 0);
+      tl.fromTo("#s7-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, 0);
+      tl.fromTo("#s7-badge-561", { opacity: 0, scale: 0.65, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.5)" }, 2.7);
+      tl.fromTo("#s7-callout", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.25, ease: "power4.out" }, 0.45);
+
+      renderAt(0);
+      window.__timelines["scene07-1971"] = tl;
+    })();
+  </script>
+</template>

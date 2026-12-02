@@ -1,0 +1,122 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: var(--font-display, "Poppins", sans-serif); color: #063459; }
+    .s13-stage { position: absolute; inset: 0; z-index: 1; }
+    .s13-title-wrap { position: absolute; left: 124px; top: 372px; width: 756px; z-index: 3; }
+    .s13-title { font-size: 54px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; color: #063459; }
+    .s13-sub { margin-top: 6px; font-size: 31px; font-weight: 600; color: #4B5A68; }
+    .s13-frame-wrap {
+      position: absolute;
+      left: 124px;
+      top: 560px;
+      width: 756px;
+      height: 344px;
+      z-index: 2;
+      background: #FFFFFF;
+      border: 5px solid #063459;
+      border-radius: 22px;
+      overflow: hidden;
+    }
+    .s13-ui-img {
+      position: absolute;
+      left: 0;
+      top: -196px;
+      width: 756px;
+      height: auto;
+    }
+    .s13-scan-box {
+      position: absolute;
+      left: 0;
+      top: 202px;
+      width: 100px;
+      height: 118px;
+      border: 6px solid #FD9E07;
+      background: rgba(253, 158, 7, 0.16);
+      border-radius: 12px;
+      z-index: 4;
+    }
+    .s13-pill-wrap {
+      position: absolute;
+      left: 266px;
+      top: 948px;
+      width: 510px;
+      z-index: 4;
+    }
+    .s13-step-pill {
+      background: #FFF4E0;
+      border: 4px solid #063459;
+      border-radius: 18px;
+      padding: 18px 26px;
+      font-size: 36px;
+      font-weight: 800;
+      color: #063459;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene13-radar" data-width="1080" data-height="1920">
+    <div id="s13-stage-clip" class="clip s13-stage" data-start="0" data-duration="5.65" data-track-index="0">
+      <svg id="s13-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <g id="s13-floor"></g>
+        <g id="s13-hero"></g>
+      </svg>
+    </div>
+
+    <div id="s13-title-clip" class="clip s13-title-wrap" data-start="0" data-duration="5.65" data-track-index="1">
+      <h1 class="s13-title">RADAR FORMASI<br />CPNS 2026</h1>
+      <p class="s13-sub">Cek 3 metrik ini sebelum klik submit</p>
+    </div>
+
+    <div id="s13-frame-clip" class="clip s13-frame-wrap" data-start="0.2" data-duration="5.45" data-track-index="2">
+      <img id="s13-ui-img" class="s13-ui-img" src="assets/explorer-preview.png" alt="Radar Formasi CPNS 2026" />
+      <div id="s13-scan-box" class="s13-scan-box"></div>
+    </div>
+
+    <div id="s13-pill-clip" class="clip s13-pill-wrap" data-start="0.7" data-duration="4.95" data-track-index="3">
+      <div id="s13-step-pill" class="s13-step-pill">1. Cek Rasio Saingan</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DUR = 5.65;
+      const P = window.PituExplainer;
+      P.drawFloorLine(document.getElementById("s13-floor"), 1510, 96, 940);
+
+      const hero = document.getElementById("s13-hero");
+      const pill = document.getElementById("s13-step-pill");
+
+      function renderAt(t) {
+        if (t < 2.2) {
+          pill.textContent = "1. Cek Rasio Saingan";
+        } else if (t < 3.6) {
+          pill.textContent = "2. Cek Jumlah Jurusan";
+        } else {
+          pill.textContent = "3. Cek Skor Aman SKD";
+        }
+
+        hero.setAttribute("transform", "translate(230, 1510)");
+        P.updateCharacter(hero, {
+          role: "hero",
+          scale: 1.75,
+          facing: 1,
+          mood: "happy",
+          lookY: -3,
+          leftArm: [-12, 12],
+          rightArm: [122, -24],
+        });
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const driver = { t: 0 };
+      tl.fromTo(driver, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => renderAt(driver.t) }, 0);
+      tl.fromTo("#s13-frame-clip", { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.36, ease: "power4.out" }, 0.2);
+      // Scan across scaled 756px table columns: Rasio Saingan -> Syarat Jurusan -> Patokan SKD
+      tl.fromTo("#s13-scan-box", { x: 537, y: 0, width: 100 }, { x: 537, y: 0, width: 100, duration: 0.3 }, 0.7);
+      tl.to("#s13-scan-box", { x: 409, width: 124, duration: 0.35, ease: "power3.inOut" }, 2.1);
+      tl.to("#s13-scan-box", { x: 639, width: 90, duration: 0.35, ease: "power3.inOut" }, 3.5);
+
+      renderAt(0);
+      window.__timelines["scene13-radar"] = tl;
+    })();
+  </script>
+</template>

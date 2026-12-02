@@ -1,0 +1,162 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-display, "Poppins", sans-serif);
+      color: var(--color-ink, #063459);
+    }
+    .s8-stage { position: absolute; inset: 0; z-index: 1; }
+    .s8-title-wrap {
+      position: absolute;
+      left: 192px;
+      top: 300px;
+      width: 696px;
+      z-index: 3;
+      text-align: center;
+    }
+    .s8-title {
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #063459;
+    }
+    .s8-red { color: #C92A15; }
+    .s8-callout-wrap {
+      position: absolute;
+      left: 300px;
+      top: 1095px;
+      width: 480px;
+      z-index: 3;
+      text-align: center;
+    }
+    .s8-callout {
+      display: inline-block;
+      background: #FEE2E2;
+      border: 3.5px solid #C92A15;
+      color: #C92A15;
+      border-radius: 16px;
+      padding: 12px 26px;
+      font-size: 32px;
+      font-weight: 800;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene08-terjun" data-width="1080" data-height="1920">
+    <div id="s8-stage-clip" class="clip s8-stage" data-start="0" data-duration="3.2" data-track-index="0">
+      <svg id="s8-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <g id="s8-bg"></g>
+
+        <!-- Full-height Red Sub-replacement Cliff dropping from y=975 down to floor y=1580 -->
+        <rect x="192" y="975" width="696" height="605" rx="8" fill="#FEE2E2" stroke="#C92A15" stroke-width="4" opacity="0.88" />
+        <line x1="215" y1="1245" x2="865" y2="1245" stroke="#FCA5A5" stroke-width="3" stroke-dasharray="10 10" />
+        <line x1="215" y1="1385" x2="865" y2="1385" stroke="#FCA5A5" stroke-width="3" stroke-dasharray="10 10" />
+        <rect x="192" y="1552" width="696" height="28" fill="#C92A15" opacity="0.22" />
+
+        <line x1="192" y1="975" x2="888" y2="975" stroke="#C92A15" stroke-width="5.5" stroke-dasharray="14 10" />
+        <text x="218" y="1028" font-family="Poppins, sans-serif" font-size="34" font-weight="800" fill="#C92A15">JURANG BATAS 2,1</text>
+
+        <!-- Downhill spline centered across x=225..725 down toward the 2,1 cliff edge -->
+        <path d="M 225 590 C 335 590, 385 835, 480 865 C 560 890, 625 936, 725 954" fill="none" stroke="#CBD5E1" stroke-width="9" stroke-linecap="round" />
+        <path id="s8-progress-path" d="M 225 590 C 335 590, 385 835, 480 865 C 560 890, 625 936, 725 954" fill="none" stroke="#063459" stroke-width="9.5" stroke-linecap="round" stroke-dasharray="700" stroke-dashoffset="700" />
+
+        <circle cx="225" cy="590" r="11" fill="#063459" />
+        <text x="250" y="596" font-family="Poppins, sans-serif" font-size="32" font-weight="800" fill="#063459">1971: 5,61</text>
+
+        <circle cx="480" cy="865" r="9" fill="#4B5A68" />
+        <text x="454" y="896" text-anchor="end" font-family="Poppins, sans-serif" font-size="32" font-weight="700" fill="#4B5A68">2010: 2,41</text>
+
+        <!-- KINI ~2,13 Amber Badge cleanly in upper-right safe area -->
+        <g id="s8-kini-badge" opacity="0">
+          <rect x="530" y="510" width="340" height="156" rx="22" fill="#FFF4E0" stroke="#063459" stroke-width="4.5" />
+          <text x="700" y="562" text-anchor="middle" font-family="Poppins, sans-serif" font-size="32" font-weight="700" fill="#4B5A68">KINI (BPS/BKKBN)</text>
+          <text id="s8-counter" x="700" y="644" text-anchor="middle" font-family="Poppins, sans-serif" font-size="74" font-weight="900" fill="#C92A15">~2,13</text>
+        </g>
+
+        <circle id="s8-dot" cx="225" cy="590" r="15" fill="#FD9E07" stroke="#063459" stroke-width="4.5" />
+        <g id="s8-budi" transform="translate(225, 590)"></g>
+
+        <!-- KAR2 Tetangga grounded at y=1580 watching cliff edge above -->
+        <g id="s8-skeptis" transform="translate(760, 1580)"></g>
+      </svg>
+    </div>
+
+    <div id="s8-title-clip" class="clip s8-title-wrap" data-start="0" data-duration="3.2" data-track-index="1">
+      <h1 id="s8-title" class="s8-title" data-var-text="s8-headline">Terjun ke <span class="s8-red">~2,13</span></h1>
+    </div>
+
+    <div id="s8-callout-clip" class="clip s8-callout-wrap" data-start="0.7" data-duration="2.5" data-track-index="2">
+      <p id="s8-callout" class="s8-callout">Nyaris tembus batas 2,1!</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DUR = 3.2;
+      const Rig = window.StickmanRig;
+      document.getElementById("s8-bg").innerHTML = Rig.drawRoomBackdrop(document.getElementById("s8-svg"));
+
+      const path = document.getElementById("s8-progress-path");
+      const dot = document.getElementById("s8-dot");
+      const budi = document.getElementById("s8-budi");
+      const skeptis = document.getElementById("s8-skeptis");
+      const counter = document.getElementById("s8-counter");
+      const totalLen = path.getTotalLength();
+
+      path.setAttribute("stroke-dasharray", totalLen.toFixed(1));
+
+      function renderAt(t) {
+        const slideP = Rig.easeInOut((t - 0.1) / 2.05);
+        const lenAt = slideP * totalLen;
+        const pt = path.getPointAtLength(lenAt);
+        path.setAttribute("stroke-dashoffset", (totalLen - lenAt).toFixed(1));
+
+        dot.setAttribute("cx", pt.x.toFixed(1));
+        dot.setAttribute("cy", pt.y.toFixed(1));
+
+        const shake = t >= 2.15 ? Math.sin((t - 2.15) * 32) * 2.5 : 0;
+        budi.setAttribute("transform", `translate(${(pt.x + shake).toFixed(1)}, ${pt.y.toFixed(1)})`);
+
+        const val = Rig.lerp(5.61, 2.13, slideP);
+        counter.textContent = (slideP > 0.94 ? "~" : "") + val.toFixed(2).replace(".", ",");
+
+        const braked = t >= 2.1;
+        Rig.updateStickman(budi, t, {
+          seedBase: 101,
+          role: "budi",
+          mood: braked ? "panicked" : "shocked",
+          facing: 1,
+          leftShoulderDeg: braked ? 132 : 95,
+          rightShoulderDeg: braked ? 126 : 85,
+          leanDeg: braked ? -16 : 20,
+          squashY: braked ? 0.92 : 1.04,
+          scale: 1.06,
+          strokeWidth: 3.6,
+        });
+
+        Rig.updateStickman(skeptis, t, {
+          seedBase: 202,
+          role: "skeptis",
+          mood: braked ? "shocked" : "worried",
+          facing: -1,
+          leftShoulderDeg: braked ? 138 : 65,
+          rightShoulderDeg: braked ? 132 : 55,
+          leanDeg: -6,
+          scale: 1.85,
+          strokeWidth: 3.6,
+        });
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const driver = { t: 0 };
+      tl.fromTo(driver, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => renderAt(driver.t) }, 0);
+      tl.fromTo("#s8-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0);
+      tl.fromTo("#s8-kini-badge", { opacity: 0, scale: 0.75, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(1.5)" }, 1.6);
+      tl.fromTo("#s8-callout", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.22, ease: "power4.out" }, 0.75);
+
+      renderAt(0);
+      window.__timelines["scene08-terjun"] = tl;
+    })();
+  </script>
+</template>

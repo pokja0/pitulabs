@@ -1,0 +1,66 @@
+<template>
+  <style>
+    @import url('assets/b1-theme.css');
+    @import url('assets/b1-notebook.css');
+    #root { position: absolute; inset: 0; }
+    .ratio-header { position: absolute; left: 124px; top: 376px; width: 756px; }
+    .ratio-header h1 { margin-top: 14px; font-size: 60px; }
+    .ratio-row { min-height: 132px; padding-bottom: 32px; }
+    .ratio-note { position: absolute; left: 124px; top: 624px; font: 600 28px/1.15 var(--font-sans); color: var(--slate); }
+    .ratio-row .nb-ledger-value { font-size: 56px; }
+    .ratio-ledger { top: 686px; }
+    .ratio-meter { position: absolute; left: 22px; right: 22px; bottom: 16px; height: 7px; border-radius: 4px; background: #e5ecef; overflow: hidden; }
+    .ratio-meter span { display: block; height: 100%; width: var(--share); background: var(--navy); border-radius: inherit; transform-origin: left; }
+    .ratio-row.key-value .ratio-meter span { background: var(--amber); }
+  </style>
+
+  <div id="root" class="b1-scene" data-composition-id="scene16-saingan" data-width="1080" data-height="1920">
+    <div class="ratio-header">
+      <div class="nb-kicker">Realita CPNS 2024</div>
+      <h1 class="nb-title">Rasio saingan<br /><span class="nb-ul red">beda jauh.</span></h1>
+    </div>
+    <p class="ratio-note">Satu kursi dibanding jumlah pelamar.</p>
+
+    <div class="nb-ledger ratio-ledger">
+      <div id="ratio-bpk" class="nb-ledger-row ratio-row key-value">
+        <img src="assets/logos/logo-bpk.svg" alt="" />
+        <span class="nb-ledger-name">BPK RI</span>
+        <div class="nb-ledger-value">1 : 103</div>
+        <div class="ratio-meter" aria-hidden="true"><span style="--share:100%"></span></div>
+      </div>
+      <div id="ratio-bpkp" class="nb-ledger-row ratio-row">
+        <img src="assets/logos/logo-bpkp.png" alt="" />
+        <span class="nb-ledger-name">BPKP</span>
+        <div class="nb-ledger-value">1 : 38</div>
+        <div class="ratio-meter" aria-hidden="true"><span style="--share:36.89%"></span></div>
+      </div>
+      <div id="ratio-kejaksaan" class="nb-ledger-row ratio-row">
+        <img src="assets/logos/logo-kejaksaan.svg" alt="" />
+        <span class="nb-ledger-name">KEJAKSAAN</span>
+        <div class="nb-ledger-value">1 : 5</div>
+        <div class="ratio-meter" aria-hidden="true"><span style="--share:4.85%"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="scene16-saingan"]');
+      const timeline = gsap.timeline({ paused: true });
+      const reveals = [
+        ['#ratio-bpk', 3.13],
+        ['#ratio-bpkp', 5.73],
+        ['#ratio-kejaksaan', 8.58],
+      ];
+      for (const [selector, time] of reveals) {
+        const row = root.querySelector(selector);
+        timeline.from(row, { y: 18, opacity: 0, duration: 0.42, ease: 'power2.out' }, time)
+          .from(row.querySelector('.ratio-meter span'), {
+            scaleX: 0, duration: 0.62, ease: 'sine.out',
+          }, time + 0.18);
+      }
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene16-saingan'] = timeline;
+    })();
+  </script>
+</template>

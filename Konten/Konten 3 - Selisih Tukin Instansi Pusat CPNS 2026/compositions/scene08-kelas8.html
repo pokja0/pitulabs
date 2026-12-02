@@ -1,0 +1,87 @@
+<template>
+  <style>
+    @import url('assets/b1-theme.css');
+    @import url('assets/b1-notebook.css');
+    #root { position: absolute; inset: 0; }
+
+    .hdr { position: absolute; left: 120px; top: 356px; width: 840px; }
+    .hdr .nb-title { margin-top: 14px; font-size: 58px; }
+
+    .eight { position: absolute; left: 120px; top: 640px; font-family: var(--font-hand); font-weight: 700; font-size: 210px; line-height: .9; color: rgba(44,153,214,.22); }
+
+    .cmp { position: absolute; width: 320px; padding: 24px 24px 22px; }
+    .c1 { left: 120px; top: 792px; transform: rotate(-1.6deg); }
+    .c2 { left: 460px; top: 872px; transform: rotate(1.5deg); }
+    .cmp .lbl { font: 800 28px var(--font-sans); letter-spacing: .13em; text-transform: uppercase; color: var(--slate); }
+    .cmp .num { font-family: var(--font-hand); font-weight: 700; font-size: 70px; line-height: .92; color: var(--ink); margin-top: 8px; }
+    .c2 .num { color: var(--blue); }
+    .cmp .bar { height: 18px; border: 2.5px solid var(--ink); border-radius: 4px; background: var(--amber-soft); margin-top: 14px; transform-origin: 0 50%; }
+    .cmp .bar.small { width: 58%; }
+    .cmp .bar.long { width: 82%; }
+
+    .delta { position: absolute; left: 368px; top: 1090px; padding: 12px 20px; border: 2.5px solid var(--ink); border-radius: 6px; background: #fff; transform: rotate(-2deg); }
+    .delta b { font-family: var(--font-sans); font-size: 40px; color: var(--red); }
+    .delta span { font: 800 28px var(--font-sans); color: var(--slate); margin-left: 8px; }
+    .cmp .num { font: 700 52px/1 "Noto Sans", sans-serif; white-space: nowrap; }
+  </style>
+
+  <div id="root" class="b1-scene" data-composition-id="scene08-kelas8" data-width="1080" data-height="1920">
+    <div id="page-08" class="nb-page">
+      <div class="eight" data-layout-ignore="true" aria-hidden="true">8</div>
+
+      <div class="hdr">
+        <div id="kicker-08" class="nb-kicker">Kelas jabatan 8</div>
+        <h1 id="headline-08" class="nb-title">Ahli Pertama umumnya<br />di <span class="nb-ul">Kelas 8</span></h1>
+      </div>
+
+      <div id="c1-08" class="nb-scrap cmp c1">
+        <div class="nb-tape" style="left:132px; top:-14px"></div>
+        <div class="lbl">Polri</div>
+        <div class="num">Rp3,32 jt</div>
+        <div class="bar small"></div>
+      </div>
+
+      <div id="c2-08" class="nb-scrap cmp c2">
+        <div class="nb-tape" style="left:132px; top:-14px; transform:rotate(2deg)"></div>
+        <div class="lbl">Kemenkum</div>
+        <div class="num">Rp4,6 jt</div>
+        <div class="bar long"></div>
+      </div>
+
+      <div id="delta-08" class="delta"><b>+Rp1,28 jt</b><span>/ bulan</span></div>
+
+      <svg id="ink-08" class="nb-ink" viewBox="0 0 1080 1920"></svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="scene08-kelas8"]');
+      const page = root.querySelector('#page-08');
+      const kicker = root.querySelector('#kicker-08');
+      const headline = root.querySelector('#headline-08');
+      const c1 = root.querySelector('#c1-08');
+      const c2 = root.querySelector('#c2-08');
+      const delta = root.querySelector('#delta-08');
+      const bars = root.querySelectorAll('.bar');
+      const ink = root.querySelector('#ink-08');
+
+      const ar = NB.arrow(430, 986, 460, 1050, 0.8, 51);
+      ink.innerHTML =
+        '<path class="l1" d="' + ar.body + '" stroke="#EB2E33" stroke-width="3.5"/>' +
+        '<path class="l1" d="' + ar.head + '" stroke="#EB2E33" stroke-width="3.5"/>';
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(page, { x: 44, rotate: 0.5, opacity: 1 }, { x: 0, rotate: 0, opacity: 1, duration: 0.38, ease: 'power3.out' }, 0);
+      NB.pop(tl, c1, 0.5, 0.34);
+      NB.pop(tl, c2, 2.9, 0.34);
+      tl.fromTo(bars, { scaleX: 0 }, { scaleX: 1, duration: 0.6, stagger: 0.5, ease: 'power2.out' }, 3.6);
+      NB.pop(tl, delta, 4.9, 0.32);
+      NB.drawIn(tl, Array.from(ink.querySelectorAll('.l1')), 4.0, 0.4);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene08-kelas8'] = tl;
+    })();
+  </script>
+</template>

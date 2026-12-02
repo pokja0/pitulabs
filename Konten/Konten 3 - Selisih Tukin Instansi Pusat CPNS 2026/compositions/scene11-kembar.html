@@ -1,0 +1,81 @@
+<template>
+  <style>
+    @import url('assets/b1-theme.css');
+    @import url('assets/b1-notebook.css');
+    #root { position: absolute; inset: 0; }
+
+    .hdr { position: absolute; left: 120px; top: 356px; width: 840px; }
+    .hdr .nb-title { margin-top: 14px; font-size: 60px; }
+
+    .bk { position: absolute; width: 200px; padding: 18px 18px 16px; }
+    .b1 { left: 120px; top: 772px; transform: rotate(-2deg); }
+    .b2 { left: 344px; top: 748px; transform: rotate(1.2deg); }
+    .b3 { left: 568px; top: 772px; transform: rotate(-1.4deg); }
+    .bk .lbl { font: 800 28px var(--font-sans); color: var(--slate); letter-spacing: .05em; }
+    .bk .num { font-family: var(--font-hand); font-weight: 700; font-size: 56px; color: var(--ink); line-height: .95; margin-top: 6px; }
+
+    .res { position: absolute; left: 390px; top: 1010px; width: 300px; padding: 16px 22px 20px; transform: rotate(-1deg); }
+    .res .cap { font: 800 28px var(--font-sans); color: var(--slate); }
+    .res .num { font-family: var(--font-hand); font-weight: 700; font-size: 88px; color: var(--blue); line-height: .95; }
+    .stampk { position: absolute; right: -146px; top: 6px; transform: rotate(8deg); }
+    .bk .num { font: 700 33px/1 "Noto Sans", sans-serif; white-space: nowrap; }
+    .res .num { font: 700 48px/1 "Noto Sans", sans-serif; white-space: nowrap; }
+  </style>
+
+  <div id="root" class="b1-scene" data-composition-id="scene11-kembar" data-width="1080" data-height="1920">
+    <div id="page-11" class="nb-page">
+      <div class="hdr">
+        <div id="kicker-11" class="nb-kicker">Perpres 74/2025 · BGN</div>
+        <h1 id="headline-11" class="nb-title">Tiga tabel berbeda,<br />angkanya <span class="nb-ul green">kembar</span></h1>
+      </div>
+
+      <div id="b1-11" class="nb-scrap bk b1"><div class="lab">Kemenhut</div><div class="num">Rp4,6 jt</div></div>
+      <div id="b2-11" class="nb-scrap bk b2"><div class="lab">BGN</div><div class="num">Rp4,6 jt</div></div>
+      <div id="b3-11" class="nb-scrap bk b3"><div class="lab">KKP</div><div class="num">Rp4,6 jt</div></div>
+
+      <div id="res-11" class="nb-scrap res">
+        <div class="cap">TUKIN KELAS 8</div>
+        <div class="num">Rp4,6 jt</div>
+        <div id="stampk-11" class="stampk"><span class="nb-stamp">kembar!</span></div>
+      </div>
+
+      <svg id="ink-11" class="nb-ink" viewBox="0 0 1080 1920"></svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="scene11-kembar"]');
+      const page = root.querySelector('#page-11');
+      const b1 = root.querySelector('#b1-11');
+      const b2 = root.querySelector('#b2-11');
+      const b3 = root.querySelector('#b3-11');
+      const res = root.querySelector('#res-11');
+      const stampk = root.querySelector('#stampk-11');
+      const ink = root.querySelector('#ink-11');
+
+      function curve(x1, y1, x2, y2, s) {
+        const a = NB.arrow(x1, y1, x2, y2, 0.7, s);
+        return '<path class="a1" d="' + a.body + '" stroke="#047857" stroke-width="4"/>' +
+               '<path class="a1" d="' + a.head + '" stroke="#047857" stroke-width="4"/>';
+      }
+      ink.innerHTML =
+        curve(220, 958, 420, 1006, 81) +
+        curve(444, 934, 490, 1004, 82) +
+        curve(668, 958, 660, 1006, 83);
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(page, { x: 44, rotate: 0.5, opacity: 1 }, { x: 0, rotate: 0, opacity: 1, duration: 0.38, ease: 'power3.out' }, 0);
+      NB.pop(tl, b1, 0.5, 0.32);
+      NB.pop(tl, b2, 1.1, 0.32);
+      NB.pop(tl, b3, 1.7, 0.32);
+      NB.drawIn(tl, Array.from(ink.querySelectorAll('.a1')), 2.8, 0.6);
+      NB.pop(tl, res, 3.3, 0.34);
+      NB.pop(tl, stampk, 5.0, 0.3);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene11-kembar'] = tl;
+    })();
+  </script>
+</template>

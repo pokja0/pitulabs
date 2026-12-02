@@ -1,0 +1,159 @@
+<!doctype html>
+<html
+  lang="id"
+  data-resolution="portrait"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Background (Putih Gading)","default":"#FAFAF8"},
+    {"id":"color-ink","type":"color","label":"Primary Ink (Pitu Navy)","default":"#063459"},
+    {"id":"color-amber","type":"color","label":"Accent (Pitu Amber)","default":"#FD9E07"},
+    {"id":"color-positive","type":"color","label":"Positive (Hijau Sukses)","default":"#15803D"},
+    {"id":"color-negative","type":"color","label":"Negative (Merah Bata)","default":"#C92A15"},
+    {"id":"font-display","type":"string","label":"Display Font","default":"Poppins"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/pitu-explainer.js"></script>
+    <style>
+      :root {
+        --color-ground: #FAFAF8;
+        --color-surface: #FFFFFF;
+        --color-surface-soft: #EEF3F7;
+        --color-ink: #063459;
+        --color-muted: #4B5A68;
+        --color-passive: #94A3B8;
+        --color-amber: #FD9E07;
+        --color-amber-soft: #FFF4E0;
+        --color-positive: #15803D;
+        --color-negative: #C92A15;
+        --color-floor: #DCE3EA;
+        --font-display: "Poppins", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--color-ground);
+        color: var(--color-ink);
+        font-family: var(--font-display);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        background: var(--color-ground);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="66.5"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <!-- Track 0: 14 Clean Minimalist Explainer Scenes synced to VO phrase boundaries -->
+      <div id="scene01-hook" data-composition-id="scene01-hook" data-composition-src="compositions/scene01-hook.html" data-start="0" data-duration="4.3" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="scene02-gugur" data-composition-id="scene02-gugur" data-composition-src="compositions/scene02-gugur.html" data-start="4.3" data-duration="5" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="scene03-dua-pintu" data-composition-id="scene03-dua-pintu" data-composition-src="compositions/scene03-dua-pintu.html" data-start="9.3" data-duration="3.7" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="scene04-contoh" data-composition-id="scene04-contoh" data-composition-src="compositions/scene04-contoh.html" data-start="13" data-duration="7.4" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="scene05-kejaksaan" data-composition-id="scene05-kejaksaan" data-composition-src="compositions/scene05-kejaksaan.html" data-start="20.4" data-duration="4.6" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="scene06-skor336" data-composition-id="scene06-skor336" data-composition-src="compositions/scene06-skor336.html" data-start="25" data-duration="3.1" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="scene07-median382" data-composition-id="scene07-median382" data-composition-src="compositions/scene07-median382.html" data-start="28.1" data-duration="3.9" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="scene08-kemenperin" data-composition-id="scene08-kemenperin" data-composition-src="compositions/scene08-kemenperin.html" data-start="32" data-duration="4.55" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="scene09-median425" data-composition-id="scene09-median425" data-composition-src="compositions/scene09-median425.html" data-start="36.55" data-duration="6" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="scene10-skor403" data-composition-id="scene10-skor403" data-composition-src="compositions/scene10-skor403.html" data-start="42.55" data-duration="3.65" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="scene11-gugur401" data-composition-id="scene11-gugur401" data-composition-src="compositions/scene11-gugur401.html" data-start="46.2" data-duration="4.6" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="scene12-pilihan" data-composition-id="scene12-pilihan" data-composition-src="compositions/scene12-pilihan.html" data-start="50.8" data-duration="4.6" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="scene13-radar" data-composition-id="scene13-radar" data-composition-src="compositions/scene13-radar.html" data-start="55.4" data-duration="5.65" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="scene14-endcard" data-composition-id="scene14-endcard" data-composition-src="compositions/scene14-endcard.html" data-start="61.05" data-duration="5.45" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <!-- Track 1: Background Music ducked cleanly beneath VO -->
+      <audio
+        id="music-bed"
+        class="clip"
+        src="assets/bgm/bgm-75s.wav"
+        data-start="0"
+        data-duration="66.5"
+        data-track-index="1"
+        data-timeline-role="music"
+        data-volume="0.16"
+        data-fade-in="0.4"
+        data-fade-out="2.2"
+      ></audio>
+
+      <!-- Track 2: Rotated Pixabay SFX on visual actions (strictly non-overlapping) -->
+      <audio id="sfx-01a" class="clip" src="assets/sfx/pop.mp3" data-start="0.2" data-duration="0.72" data-track-index="2" data-volume="0.38"></audio>
+      <audio id="sfx-01b" class="clip" src="assets/sfx/click.mp3" data-start="2.65" data-duration="0.37" data-track-index="2" data-volume="0.42"></audio>
+      <audio id="sfx-02a" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="4.4" data-duration="0.57" data-track-index="2" data-volume="0.34"></audio>
+      <audio id="sfx-02b" class="clip" src="assets/sfx/error.mp3" data-start="5.75" data-duration="1.62" data-track-index="2" data-volume="0.36"></audio>
+      <audio id="sfx-03a" class="clip" src="assets/sfx/whoosh.mp3" data-start="9.4" data-duration="0.57" data-track-index="2" data-volume="0.34"></audio>
+      <audio id="sfx-03b" class="clip" src="assets/sfx/click-soft.mp3" data-start="11.5" data-duration="0.37" data-track-index="2" data-volume="0.38"></audio>
+      <audio id="sfx-04a" class="clip" src="assets/sfx/pop.mp3" data-start="13.35" data-duration="0.72" data-track-index="2" data-volume="0.38"></audio>
+      <audio id="sfx-04b" class="clip" src="assets/sfx/click-soft.mp3" data-start="14.7" data-duration="0.37" data-track-index="2" data-volume="0.38"></audio>
+      <audio id="sfx-05a" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="20.5" data-duration="0.57" data-track-index="2" data-volume="0.34"></audio>
+      <audio id="sfx-05b" class="clip" src="assets/sfx/pop.mp3" data-start="21.3" data-duration="0.72" data-track-index="2" data-volume="0.38"></audio>
+      <audio id="sfx-06a" class="clip" src="assets/sfx/pop.mp3" data-start="25.7" data-duration="0.72" data-track-index="2" data-volume="0.40"></audio>
+      <audio id="sfx-06b" class="clip" src="assets/sfx/click-soft.mp3" data-start="27.1" data-duration="0.37" data-track-index="2" data-volume="0.36"></audio>
+      <audio id="sfx-07a" class="clip" src="assets/sfx/pop.mp3" data-start="28.4" data-duration="0.72" data-track-index="2" data-volume="0.38"></audio>
+      <audio id="sfx-07b" class="clip" src="assets/sfx/whoosh.mp3" data-start="31.4" data-duration="0.57" data-track-index="2" data-volume="0.40"></audio>
+      <audio id="sfx-08a" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="32.35" data-duration="2.12" data-track-index="2" data-volume="0.36"></audio>
+      <audio id="sfx-09a" class="clip" src="assets/sfx/pop.mp3" data-start="36.9" data-duration="0.72" data-track-index="2" data-volume="0.40"></audio>
+      <audio id="sfx-09b" class="clip" src="assets/sfx/error.mp3" data-start="38.5" data-duration="1.62" data-track-index="2" data-volume="0.35"></audio>
+      <audio id="sfx-10a" class="clip" src="assets/sfx/click.mp3" data-start="43.0" data-duration="0.37" data-track-index="2" data-volume="0.38"></audio>
+      <audio id="sfx-10b" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="43.95" data-duration="2.59" data-track-index="2" data-volume="0.34"></audio>
+      <audio id="sfx-11a" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="46.65" data-duration="0.57" data-track-index="2" data-volume="0.34"></audio>
+      <audio id="sfx-11b" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="47.65" data-duration="2.12" data-track-index="2" data-volume="0.42"></audio>
+      <audio id="sfx-12a" class="clip" src="assets/sfx/whoosh.mp3" data-start="50.95" data-duration="0.57" data-track-index="2" data-volume="0.36"></audio>
+      <audio id="sfx-12b" class="clip" src="assets/sfx/pop.mp3" data-start="52.4" data-duration="0.72" data-track-index="2" data-volume="0.38"></audio>
+      <audio id="sfx-13a" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="55.6" data-duration="0.57" data-track-index="2" data-volume="0.34"></audio>
+      <audio id="sfx-13b" class="clip" src="assets/sfx/click-soft.mp3" data-start="56.3" data-duration="0.37" data-track-index="2" data-volume="0.38"></audio>
+      <audio id="sfx-13c" class="clip" src="assets/sfx/click.mp3" data-start="57.5" data-duration="0.37" data-track-index="2" data-volume="0.38"></audio>
+      <audio id="sfx-13d" class="clip" src="assets/sfx/pop.mp3" data-start="58.9" data-duration="0.72" data-track-index="2" data-volume="0.40"></audio>
+      <audio id="sfx-14a" class="clip" src="assets/sfx/pop.mp3" data-start="61.25" data-duration="0.72" data-track-index="2" data-volume="0.40"></audio>
+      <audio id="sfx-14b" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="62.3" data-duration="2.59" data-track-index="2" data-volume="0.36"></audio>
+
+      <!-- Track 3: User Google TTS Voiceover (mastered -16.6 LUFS, 48 kHz) -->
+      <audio
+        id="vo-narration"
+        class="clip"
+        src="assets/vo/vo-cpns-mastered.wav"
+        data-start="0.15"
+        data-duration="64.75"
+        data-track-index="3"
+        data-timeline-role="voice"
+        data-volume="1.15"
+        data-fade-in="0.03"
+        data-fade-out="0.08"
+      ></audio>
+
+      <!-- Track 4: Pitu Labs @pitulabs Watermark Badge (awal, tengah, akhir at y=196, x=124) -->
+      <div
+        id="watermark"
+        data-composition-id="watermark"
+        data-composition-src="compositions/watermark.html"
+        data-start="0"
+        data-duration="66.5"
+        data-track-index="4"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

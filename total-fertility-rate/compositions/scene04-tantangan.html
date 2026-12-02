@@ -1,0 +1,165 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-display, "Poppins", sans-serif);
+      color: var(--color-ink, #063459);
+    }
+    .s4-stage { position: absolute; inset: 0; z-index: 1; }
+    .s4-title-wrap {
+      position: absolute;
+      left: 192px;
+      top: 300px;
+      width: 696px;
+      z-index: 3;
+      text-align: center;
+    }
+    .s4-title {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #063459;
+    }
+    .s4-callout-wrap {
+      position: absolute;
+      left: 300px;
+      top: 905px;
+      width: 480px;
+      z-index: 3;
+      text-align: center;
+    }
+    .s4-callout {
+      display: inline-block;
+      background: #063459;
+      color: #FD9E07;
+      border-radius: 16px;
+      padding: 12px 28px;
+      font-size: 32px;
+      font-weight: 800;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene04-tantangan" data-width="1080" data-height="1920">
+    <div id="s4-stage-clip" class="clip s4-stage" data-start="0" data-duration="5.85" data-track-index="0">
+      <svg id="s4-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <g id="s4-bg"></g>
+        <g id="s4-legs"></g>
+
+        <rect x="192" y="395" width="696" height="186" rx="20" fill="#EEF3F7" stroke="#063459" stroke-width="4.5" />
+        <text x="228" y="446" font-family="Poppins, sans-serif" font-size="32" font-weight="800" fill="#063459">10 KELUARGA (20 ORANG TUA)</text>
+        <g id="s4-parents-grid"></g>
+
+        <rect x="192" y="598" width="696" height="236" rx="20" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="4.5" />
+        <text id="s4-child-label" x="228" y="648" font-family="Poppins, sans-serif" font-size="32" font-weight="800" fill="#1D4ED8">TOTAL ANAK: 0</text>
+        <g id="s4-children-grid"></g>
+
+        <!-- Giant 2.3x Characters standing on floor y=1580 -->
+        <g id="s4-budi" transform="translate(360, 1580)"></g>
+        <g id="s4-skeptis" transform="translate(720, 1580)"></g>
+      </svg>
+    </div>
+
+    <div id="s4-title-clip" class="clip s4-title-wrap" data-start="0" data-duration="5.85" data-track-index="1">
+      <h1 id="s4-title" class="s4-title" data-var-text="s4-headline">Uji Coba 10 Keluarga</h1>
+    </div>
+
+    <div id="s4-callout-clip" class="clip s4-callout-wrap" data-start="3.65" data-duration="2.2" data-track-index="2">
+      <p id="s4-callout" class="s4-callout">20 = 20 IMPAS</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DUR = 5.85;
+      const Rig = window.StickmanRig;
+      document.getElementById("s4-bg").innerHTML = Rig.drawRoomBackdrop(document.getElementById("s4-svg"));
+      document.getElementById("s4-legs").innerHTML = Rig.drawStandLegs(265, 815, 834, 1580);
+
+      const parentsGrid = document.getElementById("s4-parents-grid");
+      const childrenGrid = document.getElementById("s4-children-grid");
+      const childLabel = document.getElementById("s4-child-label");
+      const budi = document.getElementById("s4-budi");
+      const skeptis = document.getElementById("s4-skeptis");
+
+      const pNodes = [];
+      const cNodes = [];
+      const svgNS = "http://www.w3.org/2000/svg";
+      for (let i = 0; i < 20; i++) {
+        const col = Math.floor(i / 2);
+        const sub = i % 2;
+        const px = 228 + col * 66 + sub * 23;
+        const pg = document.createElementNS(svgNS, "g");
+        pg.setAttribute("transform", `translate(${px}, 562)`);
+        parentsGrid.appendChild(pg);
+        pNodes.push(pg);
+
+        const row = Math.floor(i / 10);
+        const cCol = i % 10;
+        const cx = 238 + cCol * 67;
+        const cy = row === 0 ? 732 : 816;
+        const cg = document.createElementNS(svgNS, "g");
+        cg.setAttribute("transform", `translate(${cx}, ${cy})`);
+        childrenGrid.appendChild(cg);
+        cNodes.push(cg);
+      }
+
+      function renderAt(t) {
+        const parentVis = Rig.easeOutCubic(t / 1.1);
+        for (let i = 0; i < 20; i++) {
+          const itemP = Rig.clamp01(parentVis * 1.3 - i * 0.025);
+          Rig.updateMiniFigure(pNodes[i], t, { seedBase: 400 + i, stroke: "#063459", scale: 0.72, opacity: itemP });
+        }
+
+        const childProgress = Rig.clamp01((t - 1.8) / 2.6);
+        const shownCount = Math.round(childProgress * 20);
+        childLabel.textContent = `TOTAL ANAK: ${shownCount}`;
+        for (let i = 0; i < 20; i++) {
+          const itemP = Rig.easeOutCubic((childProgress * 20 - i) / 1.4);
+          Rig.updateMiniFigure(cNodes[i], t, {
+            seedBase: 500 + i,
+            stroke: "#1D4ED8",
+            fillHead: "#EFF6FF",
+            scale: 0.8 * (0.3 + 0.7 * itemP),
+            opacity: itemP,
+          });
+        }
+
+        Rig.updateStickman(budi, t, {
+          seedBase: 101,
+          role: "budi",
+          mood: "determined",
+          facing: 1,
+          leftShoulderDeg: 28,
+          leftElbowDeg: 20,
+          rightShoulderDeg: 118,
+          rightElbowDeg: -10,
+          scale: 2.3,
+          strokeWidth: 3.6,
+        });
+
+        const winCheering = t >= 4.2;
+        Rig.updateStickman(skeptis, t, {
+          seedBase: 202,
+          role: "skeptis",
+          mood: winCheering ? "happy" : "smug",
+          facing: -1,
+          leftShoulderDeg: winCheering ? 132 : 42,
+          rightShoulderDeg: winCheering ? 132 : 85,
+          scale: 2.3,
+          strokeWidth: 3.6,
+        });
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const driver = { t: 0 };
+      tl.fromTo(driver, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => renderAt(driver.t) }, 0);
+      tl.fromTo("#s4-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0);
+      tl.fromTo("#s4-callout", { opacity: 0, scale: 0.85, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(1.4)" }, 3.75);
+
+      renderAt(0);
+      window.__timelines["scene04-tantangan"] = tl;
+    })();
+  </script>
+</template>

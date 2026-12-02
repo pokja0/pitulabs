@@ -1,0 +1,140 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: var(--font-display, "Poppins", sans-serif); color: #063459; }
+    .s5-stage { position: absolute; inset: 0; z-index: 1; }
+    .s5-header-wrap {
+      position: absolute;
+      left: 124px;
+      top: 378px;
+      width: 756px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .s5-logo-card {
+      width: 132px;
+      height: 132px;
+      background: #FFFFFF;
+      border: 4px solid #063459;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .s5-logo-card img { width: 106px; height: 106px; object-fit: contain; }
+    .s5-title { font-size: 56px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; color: #063459; }
+    .s5-sub { margin-top: 8px; font-size: 34px; font-weight: 600; color: #4B5A68; }
+    .s5-gauge-wrap {
+      position: absolute;
+      left: 124px;
+      top: 540px;
+      width: 756px;
+      z-index: 3;
+      background: #FFFFFF;
+      border: 4px solid #063459;
+      border-radius: 22px;
+      padding: 30px 36px;
+    }
+    .s5-ratio {
+      font-size: 98px;
+      font-weight: 900;
+      line-height: 1.04;
+      font-variant-numeric: tabular-nums;
+      color: #15803D;
+    }
+    .s5-meta { margin-top: 10px; font-size: 34px; font-weight: 600; color: #4B5A68; }
+    .s5-bar-track {
+      margin-top: 20px;
+      width: 100%;
+      height: 24px;
+      border-radius: 9999px;
+      background: #EEF3F7;
+      overflow: hidden;
+    }
+    .s5-bar-fill {
+      width: 24%;
+      height: 100%;
+      background: #15803D;
+      border-radius: 9999px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene05-kejaksaan" data-width="1080" data-height="1920">
+    <div id="s5-stage-clip" class="clip s5-stage" data-start="0" data-duration="4.6" data-track-index="0">
+      <svg id="s5-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <g id="s5-floor"></g>
+        <g id="s5-door"></g>
+        <g id="s5-c1"></g>
+        <g id="s5-c2"></g>
+        <g id="s5-hero"></g>
+      </svg>
+    </div>
+
+    <div id="s5-header-clip" class="clip s5-header-wrap" data-start="0" data-duration="4.6" data-track-index="1">
+      <div class="s5-logo-card"><img src="assets/logos/logo-kejaksaan.svg" alt="Kejaksaan Agung" /></div>
+      <div>
+        <h1 class="s5-title">KEJAKSAAN AGUNG</h1>
+        <p class="s5-sub">Pintu Kiri · Lapang</p>
+      </div>
+    </div>
+
+    <div id="s5-gauge-clip" class="clip s5-gauge-wrap" data-start="0.4" data-duration="4.2" data-track-index="2">
+      <div id="s5-ratio" class="s5-ratio">RASIO 1 : 2,47</div>
+      <div class="s5-meta">32 kursi · 79 pelamar (2024)</div>
+      <div class="s5-bar-track"><div id="s5-bar-fill" class="s5-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DUR = 4.6;
+      const P = window.PituExplainer;
+      P.drawFloorLine(document.getElementById("s5-floor"), 1510, 96, 940);
+      const doorWrap = document.getElementById("s5-door");
+      const hero = document.getElementById("s5-hero");
+      const c1 = document.getElementById("s5-c1");
+      const c2 = document.getElementById("s5-c2");
+
+      function renderAt(t) {
+        const openRatio = Math.min(1, Math.max(0.15, (t - 0.3) / 1.0));
+        doorWrap.innerHTML = "";
+        P.drawDoor(doorWrap, {
+          x: 265,
+          floorY: 1510,
+          width: 270,
+          height: 440,
+          openRatio,
+          accentColor: "#063459",
+          innerColor: "#DCFCE7",
+        });
+
+        hero.setAttribute("transform", `translate(${(515 - Math.min(70, t * 14)).toFixed(1)}, 1510)`);
+        P.updateCharacter(hero, {
+          role: "hero",
+          scale: 1.72,
+          facing: -1,
+          mood: "normal",
+          walkPhase: t < 2.5 ? t * 4.5 : null,
+          leftArm: [-12, 12],
+          rightArm: [26, 20],
+        });
+
+        c1.setAttribute("transform", "translate(680, 1510)");
+        P.updateCharacter(c1, { role: "crowd", scale: 1.56, facing: -1, mood: "normal" });
+        c2.setAttribute("transform", "translate(825, 1510)");
+        P.updateCharacter(c2, { role: "crowd", scale: 1.56, facing: -1, mood: "normal" });
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const driver = { t: 0 };
+      tl.fromTo(driver, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => renderAt(driver.t) }, 0);
+      tl.fromTo("#s5-gauge-clip", { opacity: 0, x: -32 }, { opacity: 1, x: 0, duration: 0.35, ease: "power4.out" }, 0.45);
+      tl.fromTo("#s5-bar-fill", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.85, ease: "power3.out" }, 0.9);
+
+      renderAt(0);
+      window.__timelines["scene05-kejaksaan"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; background:#fcfcfb; color:#063459; }
+    .signal-label { font: 28px 'JetBrains Mono', monospace; letter-spacing: .08em; }
+    .signal-heading { position:absolute; top:434px; left:124px; width:750px; font: 71px/1.05 'Archivo Black', sans-serif; letter-spacing:-.025em; }
+    .signal-kicker { position:absolute; top:376px; left:124px; }
+    svg { position:absolute; inset:0; }
+  </style>
+  <div id="root" class="signal-hook" data-composition-id="scene01-hook" data-width="1080" data-height="1920">
+    <p class="signal-label signal-kicker">PENGHASILAN CPNS 2026</p>
+    <h1 class="signal-heading">JABATAN SAMA.<br>IJAZAH SAMA.</h1>
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">
+      <path d="M120 1460H926" stroke="#d8e2e8" stroke-width="4"/>
+      <g transform="translate(236 1042) scale(1.58)">
+        <path d="M0 22Q-6 67-3 115M-3 115Q-20 169-37 262M-3 115Q23 181 29 262M-4 38Q-23 68-27 108"
+          fill="none" stroke="#17252e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="signal-arm">
+          <path d="M-3 38Q31 69 51 53L83 35" fill="none" stroke="#17252e" stroke-width="8" stroke-linecap="round"/>
+          <rect x="79" y="28" width="34" height="11" rx="4" fill="#17252e" transform="rotate(-13 79 28)"/>
+        </g>
+        <path d="M-8 32 12 96" stroke="#fd9e07" stroke-width="5" stroke-linecap="round"/>
+        <rect x="7" y="88" width="16" height="19" rx="4" fill="#fd9e07" stroke="#17252e" stroke-width="2.5"/>
+        <circle class="signal-look" cx="1" cy="0" r="27" fill="#17252e"/>
+      </g>
+      <g transform="translate(449 789)">
+        <path d="M193 24 142-32m51 56 53-54M68 371l-16 27m283-27 16 27" fill="none" stroke="#063459" stroke-width="11" stroke-linecap="round"/>
+        <rect width="414" height="375" rx="51" fill="#edf3f5" stroke="#063459" stroke-width="10"/>
+        <rect x="22" y="24" width="370" height="288" rx="30" fill="#fcfcfb" stroke="#063459" stroke-width="6"/>
+        <g class="signal-value">
+          <text x="207" y="176" text-anchor="middle" fill="#063459" font-family="Archivo Black" font-size="104">~3×</text>
+          <path d="M101 198H313" stroke="#fd9e07" stroke-width="9" stroke-linecap="round"/>
+          <text x="207" y="258" text-anchor="middle" fill="#063459" class="signal-label">BEDA GAJI?</text>
+        </g>
+        <circle cx="347" cy="344" r="8" fill="#c92a15"/>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (() => {
+      const scene = document.querySelector('.signal-hook');
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(scene.querySelector('.signal-arm'), { rotation: 48, svgOrigin: '-3 38' }, { rotation: 0, duration: .78, ease: 'sine.inOut' }, 2.53)
+        .to(scene.querySelector('.signal-look'), { x: 5, y: -1, duration: .7, ease: 'sine.inOut' }, 2.55)
+        .from(scene.querySelector('.signal-value'), { opacity: 0, scaleY: .17, transformOrigin: '50% 50%', duration: .4, ease: 'sine.out' }, 3.22)
+        .to(scene.querySelector('.signal-arm'), { rotation: 18, duration: .93, ease: 'sine.inOut' }, 4.35);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene01-hook'] = tl;
+    })();
+  </script>
+</template>

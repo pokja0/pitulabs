@@ -1,0 +1,81 @@
+<template>
+  <style>
+    @import url('assets/b1-theme.css');
+    @import url('assets/b1-notebook.css');
+    #root { position: absolute; inset: 0; }
+
+    .hdr { position: absolute; left: 120px; top: 356px; width: 840px; }
+    .hdr .nb-title { margin-top: 14px; font-size: 60px; }
+
+    .bars { position: absolute; left: 140px; top: 670px; width: 400px; height: 460px; }
+    .bar { position: absolute; bottom: 0; width: 118px; border: 3px solid var(--ink); border-radius: 5px 5px 0 0; background: var(--blue-soft); transform-origin: 50% 100%; }
+    .bar.a { left: 48px; height: 214px; }
+    .bar.b { left: 237px; height: 226px; background: var(--amber-soft); }
+    .barlab { position: absolute; font: 800 28px var(--font-sans); color: var(--ink); }
+    .lab-a { left: 70px; bottom: 226px; }
+    .lab-b { left: 256px; bottom: 238px; }
+
+    .names { position: absolute; left: 529px; top: 815px; display: flex; flex-direction: column; gap: 12px; }
+    .names .nb-chip { font-size: 28px; }
+
+    .foot { position: absolute; left: 140px; top: 1145px; width: 630px; display: flex; justify-content: space-between; font: 800 28px var(--font-sans); color: var(--slate); }
+  </style>
+
+  <div id="root" class="b1-scene" data-composition-id="scene13-grafik-bawah" data-width="1080" data-height="1920">
+    <div id="page-13" class="nb-page">
+      <div class="hdr">
+        <div id="kicker-13" class="nb-kicker">Tier bawah</div>
+        <h1 id="headline-13" class="nb-title">Paling rendah<br />Rp3,15 juta</h1>
+      </div>
+
+      <div class="bars">
+        <i class="barlab lab-a">3,15</i>
+        <i class="barlab lab-b">3,32</i>
+        <i class="bar a" id="bar-a13"></i>
+        <i class="bar b" id="bar-b13"></i>
+      </div>
+
+      <div class="names">
+        <span class="nb-chip">MA · non-hakim</span>
+        <span class="nb-chip">Polri</span>
+        <span class="nb-chip">Kemenag</span>
+        <span class="nb-chip">Kemenpora</span>
+      </div>
+
+      <div class="foot"><span>Rp0</span><span>Rp3,15</span><span>Rp3,32 jt</span></div>
+
+      <svg id="ink-13" class="nb-ink" viewBox="0 0 1080 1920"></svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="scene13-grafik-bawah"]');
+      const page = root.querySelector('#page-13');
+      const a = root.querySelector('#bar-a13');
+      const b = root.querySelector('#bar-b13');
+      const names = root.querySelectorAll('.names .nb-chip');
+      const ink = root.querySelector('#ink-13');
+
+      const ar13 = NB.arrow(499, 881, 523, 875, 0.45, 91);
+      ink.innerHTML =
+        '<path class="ax" d="M 140 1130 L 770 1130" stroke="#0F172A" stroke-width="3.5"/>' +
+        '<path class="l1" d="' + ar13.body + '" stroke="#2C99D6" stroke-width="3.5"/>' +
+        '<path class="l1" d="' + ar13.head + '" stroke="#2C99D6" stroke-width="3.5"/>' +
+        '<path class="l2" d="' + NB.loop(242, 884, 54, 26, 93) + '" stroke="#2C99D6" stroke-width="4"/>';
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(page, { x: 44, rotate: 0.5, opacity: 1 }, { x: 0, rotate: 0, opacity: 1, duration: 0.38, ease: 'power3.out' }, 0);
+      NB.drawIn(tl, Array.from(ink.querySelectorAll('.ax')), 0.2, 0.5);
+      tl.fromTo(a, { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: 'power2.out' }, 0.6);
+      tl.fromTo(b, { scaleY: 0 }, { scaleY: 1, duration: 0.6, ease: 'power2.out' }, 3.1);
+      tl.fromTo(names, { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.14 }, 3.9);
+      NB.drawIn(tl, Array.from(ink.querySelectorAll('.l1')), 4.6, 0.45);
+      NB.drawIn(tl, Array.from(ink.querySelectorAll('.l2')), 2.0, 0.5);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene13-grafik-bawah'] = tl;
+    })();
+  </script>
+</template>
